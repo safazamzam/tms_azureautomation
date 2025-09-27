@@ -1,0 +1,17 @@
+2025-09-26 17:50:14,399 - root - INFO - [TEST] TESTING TASK 1 - New Relic + Azure Blob Monitoring
+2025-09-26 17:50:14,400 - root - INFO - =================================================================
+2025-09-26 17:50:14,400 - root - INFO - NOTE: Using mock data for testing purposes
+2025-09-26 17:50:14,400 - root - INFO - [DATE] Testing with business date: 2025-09-26
+2025-09-26 17:50:14,400 - root - INFO - [STEP] Step 1: Mock New Relic job completion check...
+2025-09-26 17:50:14,400 - root - INFO - [OK] New Relic job completion check passed! (mocked)
+2025-09-26 17:50:14,401 - root - INFO - [STEP] Step 2: Mock Azure Blob timestamp collection...
+2025-09-26 17:50:14,404 - root - INFO - Regular file timestamp: 2025-09-26 17:50:14
+2025-09-26 17:50:14,404 - root - INFO - Prepaid file timestamp: 2025-09-26 17:50:14
+2025-09-26 17:50:14,404 - root - INFO - [SEND] Task 1 test payload constructed:
+2025-09-26 17:50:14,404 - root - INFO - {
+  "task": "Task1",
+  "RegularFile": "2025-09-26 17:50:14",
+  "PrepaidFile": "2025-09-26 17:50:14"
+}
+2025-09-26 17:50:21,124 - root - INFO - Task 1 test payload NOT sent (user choice)
+2025-09-26 17:50:21,124 - root - INFO - Test completed successfully without sending payload

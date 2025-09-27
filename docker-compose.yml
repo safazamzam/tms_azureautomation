@@ -1,0 +1,72 @@
+# Docker Compose for Local Testing
+# =================================
+# Test your automation system locally before deploying to Azure
+
+version: '3.8'
+
+services:
+  automation-system:
+    build: .
+    container_name: automation-local
+    environment:
+      # Database Configuration
+      - SQL_SERVER=${SQL_SERVER}
+      - SQL_USERNAME=${SQL_USERNAME}
+      - SQL_PASSWORD=${SQL_PASSWORD}
+      - SQL_DB_MYTR=${SQL_DB_MYTR:-mytr_database}
+      - SQL_DB_TRANSPORTATION=${SQL_DB_TRANSPORTATION:-transportation_database}
+      - SQL_DB_ORDER_AGGREGATION=${SQL_DB_ORDER_AGGREGATION:-order_aggregation_database}
+      
+      # New Relic Configuration
+      - NEWRELIC_ACCOUNT_ID=${NEWRELIC_ACCOUNT_ID}
+      - NEWRELIC_API_KEY=${NEWRELIC_API_KEY}
+      - NEWRELIC_RETRY_INTERVAL=${NEWRELIC_RETRY_INTERVAL:-300}
+      - NEWRELIC_MAX_WAIT_TIME=${NEWRELIC_MAX_WAIT_TIME:-0}
+      
+      # Azure Storage Configuration
+      - AZURE_STORAGE_CONNECTION_STRING=${AZURE_STORAGE_CONNECTION_STRING}
+      
+      # Business Configuration
+      - BUSINESS_TIMEZONE=${BUSINESS_TIMEZONE:-Asia/Kolkata}
+      - TIME_FORMAT=${TIME_FORMAT:-12}
+      
+      # Task Configuration
+      - TASK1_CUTOFF_TIME=${TASK1_CUTOFF_TIME:-08:30}
+      - TASK2_CUTOFF_TIME=${TASK2_CUTOFF_TIME:-10:30}
+      - TASK3_CUTOFF_TIME=${TASK3_CUTOFF_TIME:-12:35}
+      
+      # Webhook Configuration
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - WEBHOOK_HEADERS=${WEBHOOK_HEADERS}
+      
+      # Logging Configuration
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      
+    volumes:
+      # Mount logs for easy access
+      - ./logs:/app/logs
+      # Mount config for easy updates during development
+      - ./.env:/app/.env:ro
+    
+    restart: unless-stopped
+    
+    # Override command for different modes
+    # command: ["python", "src/main.py", "scheduler"]  # Default
+    # command: ["python", "src/main.py", "task1"]      # Run Task 1 only
+    # command: ["python", "src/main.py", "task2"]      # Run Task 2 only
+    # command: ["python", "src/main.py", "task3"]      # Run Task 3 only
+    
+  # Optional: Add a test database for development
+  # test-sqlserver:
+  #   image: mcr.microsoft.com/mssql/server:2019-latest
+  #   container_name: automation-test-db
+  #   environment:
+  #     - ACCEPT_EULA=Y
+  #     - SA_PASSWORD=TestPassword123!
+  #   ports:
+  #     - "1433:1433"
+  #   volumes:
+  #     - sqlserver_data:/var/opt/mssql
+
+# volumes:
+#   sqlserver_data:

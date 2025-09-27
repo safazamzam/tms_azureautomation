@@ -1,0 +1,408 @@
+2025-09-26 22:11:55 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:11:55 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:24:19 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:24:19 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:24:19 - __main__ - INFO - ============================================================
+2025-09-26 22:24:19 - __main__ - INFO - 🕐 STARTING TMS-OTM AUTOMATION SCHEDULER
+2025-09-26 22:24:19 - __main__ - INFO - ============================================================
+2025-09-26 22:24:19 - src.core.scheduler - INFO - 🚀 Starting TMS-OTM Task Scheduler
+2025-09-26 22:24:19 - src.core.scheduler - INFO - 🔍 Checking for pending tasks...
+2025-09-26 22:24:19 - src.core.scheduler - INFO - Current time (Asia/Kolkata): 22:24
+2025-09-26 22:24:19 - src.core.scheduler - INFO - Task 1 cutoff: 09:30
+2025-09-26 22:24:19 - src.core.scheduler - INFO - Task 2 cutoff: 10:35
+2025-09-26 22:24:19 - src.core.scheduler - INFO - Task 3 cutoff: 12:35
+2025-09-26 22:24:19 - src.core.scheduler - INFO - 📤 Executing Task 3: Outbound Operations Check
+2025-09-26 22:24:19 - root - INFO - 🔄 STARTING TASK 3 - Outbound Operations Check
+2025-09-26 22:24:19 - root - INFO - ============================================================
+2025-09-26 22:24:19 - root - INFO - Current time (IST): 22:24
+2025-09-26 22:24:19 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 22:24:19 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 22:24:19 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 22:24:19 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 22:24:19 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 22:24:19 - root - INFO - [TEST MODE] Bypassing New Relic check for testing - assuming orderlines completion found
+2025-09-26 22:24:19 - root - INFO - [OK] Simulated orderlines completion log found!
+2025-09-26 22:24:19 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 22:24:19 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 22:24:22 - root - INFO - Count query result: 825
+2025-09-26 22:24:22 - root - INFO - Order Selector - unclumped order lines archive count: 825
+2025-09-26 22:24:22 - root - INFO - [OK] Order Selector validation passed! Found processed order lines
+2025-09-26 22:24:22 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 22:24:22 - root - INFO - Count query result: 0
+2025-09-26 22:24:23 - root - INFO - Count query result: 0
+2025-09-26 22:24:24 - root - INFO - Unclumped order lines count: 0
+2025-09-26 22:24:24 - root - INFO - Order lines count: 0
+2025-09-26 22:24:24 - root - INFO - [OK] Aggregation Service validation passed! Main tables are empty
+2025-09-26 22:24:24 - root - INFO - [STEP] Step 3: Archive Count Matching Validation...
+2025-09-26 22:24:24 - root - INFO - Count query result: 150
+2025-09-26 22:24:25 - root - INFO - Count query result: 150
+2025-09-26 22:24:26 - root - INFO - Order lines archive count: 150
+2025-09-26 22:24:26 - root - INFO - Order header count: 150
+2025-09-26 22:24:26 - root - INFO - [OK] Archive count validation passed! Counts match
+2025-09-26 22:24:26 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 22:24:28 - root - INFO - Count query result: 0
+2025-09-26 22:24:29 - root - INFO - [OK] Outbound batch control validation passed! All records are 'Processed'
+2025-09-26 22:24:29 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 22:24:29 - root - INFO - Count query result: 0
+2025-09-26 22:24:30 - root - INFO - [OK] Bulk plan status validation passed! All records are 'NOTIFIED'
+2025-09-26 22:24:30 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 22:24:31 - src.core.blob_storage - INFO - Found file: 2025-09-26T140982324_OTM_bulkplan_complete.txt in container: ho-logs-files
+2025-09-26 22:24:31 - root - INFO - [OK] OTM Bulk Plan file validation passed! Found file matching: 2025-09-26*OTM_bulkplan_complete.txt
+2025-09-26 22:24:31 - root - INFO - [OK] All Task 3 validations passed! Collecting timestamps...
+2025-09-26 22:24:31 - root - INFO - [DATA] Collecting Task 2 related timestamps...
+2025-09-26 22:24:32 - src.core.blob_storage - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:24:32 - src.core.blob_storage - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:24:34 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:24:34 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:24:35 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 22:24:36 - root - INFO - [DATA] Collecting Task 3 specific timestamps...
+2025-09-26 22:24:38 - root - INFO - Timestamp query result (IST): 03:35 PM
+2025-09-26 22:24:38 - root - INFO - Timestamp query result (IST): 04:00 AM
+2025-09-26 22:24:39 - root - INFO - Timestamp query result (IST): 09:30 PM
+2025-09-26 22:24:40 - root - INFO - Timestamp query result (IST): 10:30 PM
+2025-09-26 22:24:41 - root - INFO - [SEND] Task 3 payload constructed:
+2025-09-26 22:24:41 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "08:46 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM",
+  "Order_Selector": "03:35 PM",
+  "Aggergation": "04:00 AM",
+  "Outbound_TOS": "09:30 PM",
+  "Outbound_OTM": "10:30 PM"
+}
+2025-09-26 22:24:43 - src.utils.payload_sender - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:24:43 - root - INFO - [OK] Task 3 completed successfully!
+2025-09-26 22:24:43 - src.core.scheduler - INFO - 📅 Scheduled jobs configured:
+2025-09-26 22:24:43 - src.core.scheduler - INFO -   Task 1: Daily at 09:30
+2025-09-26 22:24:43 - src.core.scheduler - INFO -   Task 2: Daily at 10:35
+2025-09-26 22:24:43 - src.core.scheduler - INFO -   Task 3: Daily at 12:35
+2025-09-26 22:24:43 - src.core.scheduler - INFO - ⏰ Scheduler running... Press Ctrl+C to stop
+2025-09-26 22:26:18 - src.core.scheduler - INFO - 🛑 Scheduler stopped by user
+2025-09-26 22:26:26 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:26:26 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:27:01 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:27:01 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:27:01 - __main__ - INFO - ============================================================
+2025-09-26 22:27:01 - __main__ - INFO - 🌅 RUNNING TASK 1 - MORNING DATA COLLECTION
+2025-09-26 22:27:01 - __main__ - INFO - ============================================================
+2025-09-26 22:27:01 - src.tasks.task1_morning_data - INFO - 🌅 TASK 1: MORNING DATA COLLECTION
+2025-09-26 22:27:01 - src.tasks.task1_morning_data - INFO - ==================================================
+2025-09-26 22:27:01 - src.tasks.task1_morning_data - INFO - Scheduled to run at 09:30 IST daily
+2025-09-26 22:27:01 - src.tasks.task1_morning_data - INFO - 
+2025-09-26 22:27:01 - src.tasks.task1_morning_data - INFO - [STEP 1] Checking New Relic for job completion logs...
+2025-09-26 22:27:07 - src.tasks.task1_morning_data - INFO - Found regular job completion logs
+2025-09-26 22:27:07 - src.tasks.task1_morning_data - INFO - After 00:01 cutoff, using current date: 2025-09-26
+2025-09-26 22:27:07 - src.tasks.task1_morning_data - INFO - [DATE] Processing files for business date: 2025-09-26
+2025-09-26 22:27:07 - src.tasks.task1_morning_data - INFO - [STEP 2] Getting file timestamps from Azure Blob Storage...
+2025-09-26 22:27:08 - src.tasks.task1_morning_data - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TE.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO - [PAYLOAD] Task 1 payload constructed:
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO -   Status: GREEN
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO -   Prepaid timestamp: 08:46 PM
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO -   Regular timestamp: 08:46 PM
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO -   Business date: 2025-09-26
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO - [SEND] Sending payload to: https://myteamsapp.azurewebsites.net:443/api/TeamsBot2/triggers/When_an_HTTP_request_is_received/invoke?api-version=2022-05-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=_j2mxGYccupfvd23vgwRUJ45oBscTJhV3YQ-JDcSW5g
+2025-09-26 22:27:09 - src.tasks.task1_morning_data - INFO - [SEND] Payload: {
+  "task": "Task1",
+  "status_color": "GREEN",
+  "prepaid_timestamp": "08:46 PM",
+  "regular_timestamp": "08:46 PM",
+  "business_date": "2025-09-26"
+}
+2025-09-26 22:27:11 - src.tasks.task1_morning_data - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:27:11 - src.tasks.task1_morning_data - INFO - ✅ [SUCCESS] Task 1 completed successfully!
+2025-09-26 22:27:18 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:27:18 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:27:18 - __main__ - INFO - ============================================================
+2025-09-26 22:27:18 - __main__ - INFO - 📥 RUNNING TASK 2 - INBOUND OPERATIONS CHECK
+2025-09-26 22:27:18 - __main__ - INFO - ============================================================
+2025-09-26 22:27:18 - root - INFO - 🔄 STARTING TASK 2 - Inbound Operations Check
+2025-09-26 22:27:18 - root - INFO - ============================================================
+2025-09-26 22:27:18 - root - INFO - Current time (IST): 22:27
+2025-09-26 22:27:18 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 22:27:18 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 22:27:18 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 22:27:18 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 22:27:20 - root - INFO - Count query result: 85
+2025-09-26 22:27:21 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 22:27:21 - root - INFO - Count query result: 17
+2025-09-26 22:27:22 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 22:27:24 - root - INFO - Count query result: 4
+2025-09-26 22:27:25 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 22:27:25 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 22:27:25 - root - INFO -   MyTR DR Count: 85
+2025-09-26 22:27:25 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 22:27:25 - root - INFO -   Expected Total: 102
+2025-09-26 22:27:25 - root - INFO -   Actual Total: 4
+2025-09-26 22:27:25 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 22:27:25 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 22:27:27 - root - INFO - Count query result: 27
+2025-09-26 22:27:28 - root - INFO - [OK] RPA status validation passed! Found 27 non-'sent' records (within tolerance of 45)
+2025-09-26 22:27:28 - root - INFO - [STEP] Validation Step 3 - Batch Control Status:
+2025-09-26 22:27:28 - root - INFO - Count query result: 0
+2025-09-26 22:27:29 - root - INFO - [OK] Batch control validation passed! All records are 'Processed'
+2025-09-26 22:27:29 - root - INFO - [STEP] Validation Step 4 - Bulk Plan Status:
+2025-09-26 22:27:29 - root - INFO - Count query result: 0
+2025-09-26 22:27:30 - root - INFO - [OK] Bulk plan status validation passed! All records are 'planned'
+2025-09-26 22:27:30 - root - INFO - [OK] All validations passed! Collecting payload data...
+2025-09-26 22:27:30 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 22:27:30 - root - INFO - Count query result: 85
+2025-09-26 22:27:31 - root - INFO - Count query result: 412
+2025-09-26 22:27:33 - src.core.blob_storage - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:27:33 - src.core.blob_storage - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:27:33 - root - INFO - [DATA] Executing MyTR Orders timestamp query:
+2025-09-26 22:27:33 - root - INFO - SQL: 
+SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '2025-09-26' 
+AND release_type LIKE '%MYTR%'
+
+2025-09-26 22:27:33 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:27:34 - root - INFO - [DATA] MyTR Orders timestamp result: 02:30 PM
+2025-09-26 22:27:34 - root - INFO - [DATA] Executing Transportation Order Service timestamp query:
+2025-09-26 22:27:34 - root - INFO - SQL: 
+SELECT MAX(record_create_tms) AS "TOS Completion" 
+FROM ORDER_BATCH_CONTROL 
+WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '2025-09-26' 
+AND direction = 'INBOUND'
+
+2025-09-26 22:27:34 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:27:35 - root - INFO - [DATA] Transportation Order Service timestamp result: 02:30 PM
+2025-09-26 22:27:35 - root - INFO - [DATA] Executing Inbound OTM Bulk Plan timestamp query:
+2025-09-26 22:27:35 - root - INFO - SQL: 
+SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+FROM order_bulk_plan_status 
+WHERE CONVERT(DATE, record_create_tms) = '2025-09-26' 
+AND direction = 'INBOUND'
+
+2025-09-26 22:27:35 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 22:27:36 - root - INFO - [DATA] Inbound OTM Bulk Plan timestamp result: 03:30 PM
+2025-09-26 22:27:36 - root - INFO - [SEND] Task 2 payload constructed:
+2025-09-26 22:27:36 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 412,
+  "RPA_Inbound_Orders_timestamp": "08:46 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM"
+}
+2025-09-26 22:27:38 - src.utils.payload_sender - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:27:38 - root - INFO - [OK] Task 2 completed successfully!
+2025-09-26 22:29:38 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:29:38 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:29:38 - __main__ - INFO - ============================================================
+2025-09-26 22:29:38 - __main__ - INFO - 🌅 RUNNING TASK 1 - MORNING DATA COLLECTION
+2025-09-26 22:29:38 - __main__ - INFO - ============================================================
+2025-09-26 22:29:38 - src.tasks.task1_morning_data - INFO - 🌅 TASK 1: MORNING DATA COLLECTION
+2025-09-26 22:29:38 - src.tasks.task1_morning_data - INFO - ==================================================
+2025-09-26 22:29:38 - src.tasks.task1_morning_data - INFO - Scheduled to run at 09:30 IST daily
+2025-09-26 22:29:38 - src.tasks.task1_morning_data - INFO - 
+2025-09-26 22:29:38 - src.tasks.task1_morning_data - INFO - [STEP 1] Checking New Relic for job completion logs...
+2025-09-26 22:29:42 - src.tasks.task1_morning_data - INFO - Found regular job completion logs
+2025-09-26 22:29:42 - src.tasks.task1_morning_data - INFO - After 00:01 cutoff, using current date: 2025-09-26
+2025-09-26 22:29:42 - src.tasks.task1_morning_data - INFO - [DATE] Processing files for business date: 2025-09-26
+2025-09-26 22:29:42 - src.tasks.task1_morning_data - INFO - [STEP 2] Getting file timestamps from Azure Blob Storage...
+2025-09-26 22:29:43 - src.tasks.task1_morning_data - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TE.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:29:43 - src.tasks.task1_morning_data - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO - [PAYLOAD] Task 1 payload constructed:
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO -   Status: GREEN
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO -   Prepaid timestamp: 08:46 PM
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO -   Regular timestamp: 08:46 PM
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO -   Business date: 2025-09-26
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO - [SEND] Sending payload to: https://myteamsapp.azurewebsites.net:443/api/TeamsBot2/triggers/When_an_HTTP_request_is_received/invoke?api-version=2022-05-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=_j2mxGYccupfvd23vgwRUJ45oBscTJhV3YQ-JDcSW5g
+2025-09-26 22:29:44 - src.tasks.task1_morning_data - INFO - [SEND] Payload: {
+  "task": "Task1",
+  "status_color": "GREEN",
+  "prepaid_timestamp": "08:46 PM",
+  "regular_timestamp": "08:46 PM",
+  "business_date": "2025-09-26"
+}
+2025-09-26 22:29:47 - src.tasks.task1_morning_data - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:29:47 - src.tasks.task1_morning_data - INFO - ✅ [SUCCESS] Task 1 completed successfully!
+2025-09-26 22:32:49 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:32:49 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:32:49 - __main__ - INFO - ============================================================
+2025-09-26 22:32:49 - __main__ - INFO - 🌅 RUNNING TASK 1 - MORNING DATA COLLECTION
+2025-09-26 22:32:49 - __main__ - INFO - ============================================================
+2025-09-26 22:32:50 - src.tasks.task1_morning_data - INFO - 🌅 TASK 1: MORNING DATA COLLECTION
+2025-09-26 22:32:50 - src.tasks.task1_morning_data - INFO - ==================================================
+2025-09-26 22:32:50 - src.tasks.task1_morning_data - INFO - Scheduled to run at 09:30 IST daily
+2025-09-26 22:32:50 - src.tasks.task1_morning_data - INFO - 
+2025-09-26 22:32:50 - src.tasks.task1_morning_data - INFO - [STEP 1] Checking New Relic for job completion logs...
+2025-09-26 22:32:53 - src.tasks.task1_morning_data - INFO - Found regular job completion logs
+2025-09-26 22:32:53 - src.tasks.task1_morning_data - INFO - After 00:01 cutoff, using current date: 2025-09-26
+2025-09-26 22:32:53 - src.tasks.task1_morning_data - INFO - [DATE] Processing files for business date: 2025-09-26
+2025-09-26 22:32:53 - src.tasks.task1_morning_data - INFO - [STEP 2] Getting file timestamps from Azure Blob Storage...
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TE.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - [PAYLOAD] Task 1 payload constructed:
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO -   Status: GREEN
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO -   Prepaid timestamp: 08:46 PM
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO -   Regular timestamp: 08:46 PM
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO -   Business date: 2025-09-26
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - [SEND] Sending payload to: https://myteamsapp.azurewebsites.net:443/api/TeamsBot2/triggers/When_an_HTTP_request_is_received/invoke?api-version=2022-05-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=_j2mxGYccupfvd23vgwRUJ45oBscTJhV3YQ-JDcSW5g
+2025-09-26 22:32:55 - src.tasks.task1_morning_data - INFO - [SEND] Payload: {
+  "task": "Task1",
+  "status_color": "GREEN",
+  "prepaid_timestamp": "08:46 PM",
+  "regular_timestamp": "08:46 PM",
+  "business_date": "2025-09-26"
+}
+2025-09-26 22:32:59 - src.tasks.task1_morning_data - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:32:59 - src.tasks.task1_morning_data - INFO - ✅ [SUCCESS] Task 1 completed successfully!
+2025-09-26 22:33:04 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:33:04 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:33:04 - __main__ - INFO - ============================================================
+2025-09-26 22:33:04 - __main__ - INFO - 📥 RUNNING TASK 2 - INBOUND OPERATIONS CHECK
+2025-09-26 22:33:04 - __main__ - INFO - ============================================================
+2025-09-26 22:33:04 - root - INFO - 🔄 STARTING TASK 2 - Inbound Operations Check
+2025-09-26 22:33:04 - root - INFO - ============================================================
+2025-09-26 22:33:04 - root - INFO - Current time (IST): 22:33
+2025-09-26 22:33:04 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 22:33:04 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 22:33:04 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 22:33:04 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 22:33:07 - root - INFO - Count query result: 85
+2025-09-26 22:33:07 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 22:33:08 - root - INFO - Count query result: 17
+2025-09-26 22:33:08 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 22:33:11 - root - INFO - Count query result: 4
+2025-09-26 22:33:11 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 22:33:11 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 22:33:11 - root - INFO -   MyTR DR Count: 85
+2025-09-26 22:33:11 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 22:33:11 - root - INFO -   Expected Total: 102
+2025-09-26 22:33:11 - root - INFO -   Actual Total: 4
+2025-09-26 22:33:11 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 22:33:11 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 22:33:14 - root - INFO - Count query result: 27
+2025-09-26 22:33:14 - root - INFO - [OK] RPA status validation passed! Found 27 non-'sent' records (within tolerance of 45)
+2025-09-26 22:33:14 - root - INFO - [STEP] Validation Step 3 - Batch Control Status:
+2025-09-26 22:33:15 - root - INFO - Count query result: 0
+2025-09-26 22:33:15 - root - INFO - [OK] Batch control validation passed! All records are 'Processed'
+2025-09-26 22:33:15 - root - INFO - [STEP] Validation Step 4 - Bulk Plan Status:
+2025-09-26 22:33:16 - root - INFO - Count query result: 0
+2025-09-26 22:33:16 - root - INFO - [OK] Bulk plan status validation passed! All records are 'planned'
+2025-09-26 22:33:16 - root - INFO - [OK] All validations passed! Collecting payload data...
+2025-09-26 22:33:16 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 22:33:17 - root - INFO - Count query result: 85
+2025-09-26 22:33:18 - root - INFO - Count query result: 412
+2025-09-26 22:33:19 - src.core.blob_storage - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:33:19 - src.core.blob_storage - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:33:19 - root - INFO - [DATA] Executing MyTR Orders timestamp query:
+2025-09-26 22:33:19 - root - INFO - SQL: 
+SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '2025-09-26' 
+AND release_type LIKE '%MYTR%'
+
+2025-09-26 22:33:20 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:33:20 - root - INFO - [DATA] MyTR Orders timestamp result: 02:30 PM
+2025-09-26 22:33:20 - root - INFO - [DATA] Executing Transportation Order Service timestamp query:
+2025-09-26 22:33:20 - root - INFO - SQL: 
+SELECT MAX(record_create_tms) AS "TOS Completion" 
+FROM ORDER_BATCH_CONTROL 
+WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '2025-09-26' 
+AND direction = 'INBOUND'
+
+2025-09-26 22:33:21 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:33:21 - root - INFO - [DATA] Transportation Order Service timestamp result: 02:30 PM
+2025-09-26 22:33:21 - root - INFO - [DATA] Executing Inbound OTM Bulk Plan timestamp query:
+2025-09-26 22:33:21 - root - INFO - SQL: 
+SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+FROM order_bulk_plan_status 
+WHERE CONVERT(DATE, record_create_tms) = '2025-09-26' 
+AND direction = 'INBOUND'
+
+2025-09-26 22:33:22 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 22:33:22 - root - INFO - [DATA] Inbound OTM Bulk Plan timestamp result: 03:30 PM
+2025-09-26 22:33:22 - root - INFO - [SEND] Task 2 payload constructed:
+2025-09-26 22:33:22 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 412,
+  "RPA_Inbound_Orders_timestamp": "08:46 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM"
+}
+2025-09-26 22:33:24 - src.utils.payload_sender - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:33:24 - root - INFO - [OK] Task 2 completed successfully!
+2025-09-26 22:33:29 - root - INFO - Logging initialized - Level: INFO
+2025-09-26 22:33:29 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-26.log
+2025-09-26 22:33:29 - __main__ - INFO - ============================================================
+2025-09-26 22:33:29 - __main__ - INFO - 📤 RUNNING TASK 3 - OUTBOUND OPERATIONS CHECK
+2025-09-26 22:33:29 - __main__ - INFO - ============================================================
+2025-09-26 22:33:29 - root - INFO - 🔄 STARTING TASK 3 - Outbound Operations Check
+2025-09-26 22:33:29 - root - INFO - ============================================================
+2025-09-26 22:33:29 - root - INFO - Current time (IST): 22:33
+2025-09-26 22:33:29 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 22:33:29 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 22:33:29 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 22:33:29 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 22:33:29 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 22:33:29 - root - INFO - [TEST MODE] Bypassing New Relic check for testing - assuming orderlines completion found
+2025-09-26 22:33:29 - root - INFO - [OK] Simulated orderlines completion log found!
+2025-09-26 22:33:29 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 22:33:29 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 22:33:32 - root - INFO - Count query result: 825
+2025-09-26 22:33:33 - root - INFO - Order Selector - unclumped order lines archive count: 825
+2025-09-26 22:33:33 - root - INFO - [OK] Order Selector validation passed! Found processed order lines
+2025-09-26 22:33:33 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 22:33:33 - root - INFO - Count query result: 0
+2025-09-26 22:33:34 - root - INFO - Count query result: 0
+2025-09-26 22:33:34 - root - INFO - Unclumped order lines count: 0
+2025-09-26 22:33:34 - root - INFO - Order lines count: 0
+2025-09-26 22:33:34 - root - INFO - [OK] Aggregation Service validation passed! Main tables are empty
+2025-09-26 22:33:34 - root - INFO - [STEP] Step 3: Archive Count Matching Validation...
+2025-09-26 22:33:35 - root - INFO - Count query result: 150
+2025-09-26 22:33:36 - root - INFO - Count query result: 150
+2025-09-26 22:33:36 - root - INFO - Order lines archive count: 150
+2025-09-26 22:33:36 - root - INFO - Order header count: 150
+2025-09-26 22:33:36 - root - INFO - [OK] Archive count validation passed! Counts match
+2025-09-26 22:33:36 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 22:33:39 - root - INFO - Count query result: 0
+2025-09-26 22:33:39 - root - INFO - [OK] Outbound batch control validation passed! All records are 'Processed'
+2025-09-26 22:33:39 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 22:33:40 - root - INFO - Count query result: 0
+2025-09-26 22:33:40 - root - INFO - [OK] Bulk plan status validation passed! All records are 'NOTIFIED'
+2025-09-26 22:33:40 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 22:33:42 - src.core.blob_storage - INFO - Found file: 2025-09-26T140982324_OTM_bulkplan_complete.txt in container: ho-logs-files
+2025-09-26 22:33:42 - root - INFO - [OK] OTM Bulk Plan file validation passed! Found file matching: 2025-09-26*OTM_bulkplan_complete.txt
+2025-09-26 22:33:42 - root - INFO - [OK] All Task 3 validations passed! Collecting timestamps...
+2025-09-26 22:33:42 - root - INFO - [DATA] Collecting Task 2 related timestamps...
+2025-09-26 22:33:42 - src.core.blob_storage - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 22:33:42 - src.core.blob_storage - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 22:33:44 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:33:45 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 22:33:46 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 22:33:46 - root - INFO - [DATA] Collecting Task 3 specific timestamps...
+2025-09-26 22:33:48 - root - INFO - Timestamp query result (IST): 03:35 PM
+2025-09-26 22:33:49 - root - INFO - Timestamp query result (IST): 04:00 AM
+2025-09-26 22:33:50 - root - INFO - Timestamp query result (IST): 09:30 PM
+2025-09-26 22:33:51 - root - INFO - Timestamp query result (IST): 10:30 PM
+2025-09-26 22:33:51 - root - INFO - [SEND] Task 3 payload constructed:
+2025-09-26 22:33:51 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "08:46 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM",
+  "Order_Selector": "03:35 PM",
+  "Aggergation": "04:00 AM",
+  "Outbound_TOS": "09:30 PM",
+  "Outbound_OTM": "10:30 PM"
+}
+2025-09-26 22:33:53 - src.utils.payload_sender - INFO - Payload sent successfully. Status: 202
+2025-09-26 22:33:53 - root - INFO - [OK] Task 3 completed successfully!

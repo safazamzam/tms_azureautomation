@@ -1,0 +1,492 @@
+#!/usr/bin/env python3
+"""
+Task 2: Inbound Operations Automation Script
+Executes at 10:35 AM IST daily to check inbound processing status.
+
+This script:
+1. Validates inbound operations across multiple SQL databases
+2. Collects data points from various sources
+3. Constructs payload with timestamps and counts
+4. Sends status to webhook endpoint
+"""
+
+import json
+import logging
+import sys
+import pyodbc
+import pytz
+from datetime import datetime, timedelta
+from typing import Dict, Any, Optional, Tuple
+from config import load_config, validate_config
+from main import AzureBlobProcessor, PayloadSender
+
+
+class SQLDatabaseManager:
+    """Manages SQL database connections and queries."""
+    
+    def __init__(self, server: str, username: str, password: str):
+        self.server = server
+        self.username = username
+        self.password = password
+        self.timezone = pytz.timezone('Asia/Kolkata')
+    
+    def get_connection_string(self, database: str) -> str:
+        """Generate connection string for specific database."""
+        return (
+            f"DRIVER={{ODBC Driver 17 for SQL Server}};"
+            f"SERVER={self.server};"
+            f"DATABASE={database};"
+            f"UID={self.username};"
+            f"PWD={self.password};"
+            f"Encrypt=yes;"
+            f"TrustServerCertificate=no;"
+            f"Connection Timeout=30;"
+        )
+    
+    def execute_query(self, database: str, query: str, business_date: str) -> Any:
+        """Execute SQL query and return result."""
+        try:
+            # Replace date placeholder in query with proper SQL Server date format
+            formatted_query = query.replace('{business_date}', business_date)
+            
+            connection_string = self.get_connection_string(database)
+            
+            with pyodbc.connect(connection_string) as conn:
+                cursor = conn.cursor()
+                cursor.execute(formatted_query)
+                
+                # Handle different query types
+                if formatted_query.strip().upper().startswith('SELECT COUNT'):
+                    result = cursor.fetchone()[0]
+                    logging.info(f"Count query result: {result}")
+                    return result
+                elif formatted_query.strip().upper().startswith('SELECT MAX'):
+                    result = cursor.fetchone()[0]
+                    if result:
+                        # Convert UTC to IST if it's a timestamp
+                        if isinstance(result, datetime):
+                            utc_time = result.replace(tzinfo=pytz.UTC)
+                            ist_time = utc_time.astimezone(self.timezone)
+                            formatted_time = ist_time.strftime('%I:%M %p')
+                            logging.info(f"Timestamp query result (IST): {formatted_time}")
+                            return formatted_time
+                        else:
+                            logging.info(f"Max query result: {result}")
+                            return result
+                    else:
+                        logging.warning("Max query returned None")
+                        return None
+                else:
+                    # For validation queries, return count of results
+                    results = cursor.fetchall()
+                    count = len(results)
+                    logging.info(f"Validation query returned {count} rows")
+                    return count
+                    
+        except Exception as e:
+            logging.error(f"Database query failed for {database}: {e}")
+            raise
+
+
+class Task2InboundChecker:
+    """Main class for Task 2 inbound operations checking."""
+    
+    def __init__(self, config: Dict[str, Any]):
+        self.config = config
+        self.setup_logging()
+        
+        # Initialize database manager
+        self.db_manager = SQLDatabaseManager(
+            config['sql']['server'],
+            config['sql']['username'],
+            config['sql']['password']
+        )
+        
+        # Initialize blob processor for RPA timestamp
+        self.blob_processor = AzureBlobProcessor(
+            config['azure']['connection_string'],
+            config['business']['time_format']
+        )
+        
+        # Initialize payload sender
+        self.payload_sender = PayloadSender(
+            config['endpoint']['url'],
+            config['endpoint'].get('headers', {})
+        )
+        
+        # Database names
+        self.db_mytr = config['sql']['db_mytr']
+        self.db_transportation = config['sql']['db_transportation']
+        self.db_rpa = config['sql']['db_rpa']
+    
+    def setup_logging(self):
+        """Configure logging settings."""
+        log_level = self.config.get('logging', {}).get('level', 'INFO')
+        log_format = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        
+        logging.basicConfig(
+            level=getattr(logging, log_level.upper()),
+            format=log_format,
+            handlers=[
+                logging.FileHandler('task2_inbound.log'),
+                logging.StreamHandler(sys.stdout)
+            ]
+        )
+        
+        # Reduce noise from database drivers
+        logging.getLogger('urllib3').setLevel(logging.WARNING)
+    
+    def is_task2_time(self) -> bool:
+        """Check if current time is after 10:35 AM IST."""
+        ist_tz = pytz.timezone(self.config['business']['timezone'])
+        now_local = datetime.now(ist_tz)
+        
+        cutoff_time = self.config.get('task2', {}).get('cutoff_time', '10:35')
+        cutoff_hour, cutoff_minute = map(int, cutoff_time.split(':'))
+        
+        logging.info(f"Current time (IST): {now_local.strftime('%H:%M')}")
+        logging.info(f"Task 2 cutoff time: {cutoff_time}")
+        
+        if now_local.hour < cutoff_hour or (now_local.hour == cutoff_hour and now_local.minute < cutoff_minute):
+            logging.info(f"Current time is before Task 2 cutoff ({cutoff_time})")
+            return False
+        
+        return True
+    
+    def get_business_date(self) -> str:
+        """Get current business date (no weekend exclusion)."""
+        ist_tz = pytz.timezone(self.config['business']['timezone'])
+        now_local = datetime.now(ist_tz)
+        
+        cutoff_time = self.config.get('task2', {}).get('cutoff_time', '10:35')
+        cutoff_hour, cutoff_minute = map(int, cutoff_time.split(':'))
+        
+        if now_local.hour < cutoff_hour or (now_local.hour == cutoff_hour and now_local.minute < cutoff_minute):
+            business_date = now_local - timedelta(days=1)
+            logging.info(f"Before Task 2 cutoff, using previous date: {business_date.strftime('%Y-%m-%d')}")
+        else:
+            business_date = now_local
+            logging.info(f"After Task 2 cutoff, using current date: {business_date.strftime('%Y-%m-%d')}")
+        
+        return business_date.strftime('%Y-%m-%d')
+    
+    def collect_data_counts(self, business_date: str) -> Tuple[int, int, int]:
+        """Collect count data from databases."""
+        logging.info("📊 Collecting data counts from databases...")
+        
+        # Step 1: MyTR Dealer Return count
+        mytr_dr_query = "SELECT COUNT(*) FROM dealer_return WHERE plan_date = '{business_date}' AND deleted_flag <> 'Y'"
+        mytr_dr_count = self.db_manager.execute_query(self.db_mytr, mytr_dr_query, business_date)
+        logging.info(f"MyTR Dealer Return count: {mytr_dr_count}")
+        
+        # Step 2: MyTR Manual Orders count
+        mytr_mnl_query = "SELECT COUNT(*) FROM manual_order WHERE CONVERT(DATE, plan_datetime) = '{business_date}' AND bulk_plan = 'Y'"
+        mytr_mnl_count = self.db_manager.execute_query(self.db_mytr, mytr_mnl_query, business_date)
+        logging.info(f"MyTR Manual Orders count: {mytr_mnl_count}")
+        
+        # Step 3: Transportation Total Orders count
+        mytr_total_query = "SELECT COUNT(*) FROM order_header WHERE CONVERT(DATE, record_create_date) = '{business_date}' AND bulk_order_indicator = 'Y' AND order_source = 'MYTR'"
+        mytr_total_count = self.db_manager.execute_query(self.db_transportation, mytr_total_query, business_date)
+        logging.info(f"Transportation MyTR Total Orders count: {mytr_total_count}")
+        
+        return mytr_dr_count, mytr_mnl_count, mytr_total_count
+    
+    def validate_counts(self, mytr_dr: int, mytr_mnl: int, mytr_total: int) -> bool:
+        """Validate that MyTR counts match transportation total."""
+        expected_total = mytr_dr + mytr_mnl
+        
+        logging.info(f"📋 Validation Step 1 - Count Matching:")
+        logging.info(f"  MyTR DR Count: {mytr_dr}")
+        logging.info(f"  MyTR Manual Count: {mytr_mnl}")
+        logging.info(f"  Expected Total: {expected_total}")
+        logging.info(f"  Actual Total: {mytr_total}")
+        
+        if expected_total == mytr_total:
+            logging.info("✅ Count validation passed!")
+            return True
+        else:
+            logging.error(f"❌ Count validation failed! Expected {expected_total}, got {mytr_total}")
+            return False
+    
+    def validate_rpa_status(self, business_date: str) -> bool:
+        """Validate RPA status - should return zero records (no non-'sent' status)."""
+        logging.info("📋 Validation Step 2 - RPA Status:")
+        
+        # Complex RPA status validation query provided by user
+        rpa_validation_query = """
+        SELECT DISTINCT RH.*  
+        FROM 
+        RPA_HEADER RH 
+        INNER JOIN RPA_DETAIL DT ON DT.RPA_HEADER_ID = RH.ID 
+        INNER JOIN LEADTIME_DEFAULT DEF ON DEF.ROUTE_REGION = DT.VENDOR_REGION 
+        AND DEF.DC = ISNULL(RH.REDIRECT_DC,RH.DEST_DUNS_NUMBER)  
+        AND DEF.DAY_OF_WEEK = DATENAME(WEEKDAY,COALESCE(null,getDate())) 
+        AND (DEF.E_PICKUP_OFFSET IS NOT NULL AND DEF.E_PICKUP_OFFSET <> 0) 
+        LEFT OUTER JOIN LEADTIME_OVERRIDE OVR ON OVR.PLAN_DATE = COALESCE(null,getDate()) 
+        AND OVR.ROUTE_REGION = DT.VENDOR_REGION 
+        AND OVR.DC = ISNULL(RH.REDIRECT_DC,RH.DEST_DUNS_NUMBER)  
+        LEFT OUTER JOIN RPA_INBOUND_TIME_WINDOW TW 
+        ON TW.VENDOR_NUMBER =DT.VENDOR_NUMBER 
+        AND TW.POSTAL_CODE=RH.SUPPLIER_POSTAL_CODE 
+        WHERE  
+        --ISNULL(RH.REDIRECT_DC,RH.DEST_DUNS_NUMBER) NOT IN (SELECT VALUE FROM STRING_SPLIT((SELECT VALUE FROM RPA_PARAMETER WHERE PARAM_ID = 'OTM_DC_FILTER'), ','))  
+        -- AND  
+        LOWER(RH.STATUS) != 'sent' AND 
+        RH.RUSH_INDICATOR <> '1'  
+        AND COALESCE(RH.REVISED_SHIP_DATE,RH.DELIVERY_DUE_DATE)  
+        BETWEEN COALESCE(CAST(DATEADD (day , OVR.E_PICKUP_OFFSET , OVR.PLAN_DATE ) AS DATE), 
+        CAST(DATEADD (day ,DEF.E_PICKUP_OFFSET,COALESCE(null,getDate()) ) AS DATE))  
+        AND COALESCE(CAST(DATEADD (day ,OVR.L_PICKUP_OFFSET,OVR.PLAN_DATE) AS DATE)  
+        ,CAST(DATEADD (day ,DEF.L_PICKUP_OFFSET,COALESCE(null,getDate())) AS DATE)  
+        ) AND ((EXISTS (SELECT 1 FROM RPA_PARAMETER WHERE PARAM_ID = 'OTM_NON_DOMESTIC_VENDOR_FILTER' AND VALUE = 'T')   
+        AND SUBSTRING((DT.VENDOR_REGION),3,2) BETWEEN 17 AND 46)  
+        OR EXISTS (SELECT 1 FROM RPA_PARAMETER WHERE PARAM_ID = 'OTM_NON_DOMESTIC_VENDOR_FILTER' AND VALUE = 'F'))   
+        AND (ISNULL(RH.OVERRIDE_FREIGHT_TERM,RH.TERMS) <> 'PP' OR (ISNULL(RH.OVERRIDE_FREIGHT_TERM,RH.TERMS) = 'PP'   
+        AND EXISTS (SELECT 1 FROM RPA_PARAMETER WHERE PARAM_ID = 'OTM_PREPAID_VENDOR_FILTER' AND VALUE <> 'T'))) 
+        -- below code in new change TSC-17542 
+        AND (NOT EXISTS (SELECT 1 FROM JDA_DC_REGION ODR WHERE ODR.DC = ISNULL(RH.REDIRECT_DC,RH.DEST_DUNS_NUMBER) 
+        AND ODR.ROUTE_REGION LIKE '%'+DEF.ROUTE_REGION+'%'))
+        """
+        
+        try:
+            non_sent_count = self.db_manager.execute_query(self.db_rpa, rpa_validation_query, business_date)
+            
+            if non_sent_count == 0:
+                logging.info("✅ RPA status validation passed! All records have 'sent' status")
+                return True
+            else:
+                logging.error(f"❌ RPA status validation failed! Found {non_sent_count} records with non-'sent' status")
+                return False
+                
+        except Exception as e:
+            logging.error(f"❌ RPA status validation failed with error: {e}")
+            return False
+    
+    def validate_batch_control(self, business_date: str) -> bool:
+        """Validate batch control status - should only be 'Processed'."""
+        logging.info("📋 Validation Step 3 - Batch Control Status:")
+        
+        batch_validation_query = """
+        SELECT status FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '{business_date}' 
+        AND direction = 'INBOUND' 
+        AND status != 'Processed' 
+        ORDER BY record_create_tms DESC
+        """
+        
+        try:
+            non_processed_count = self.db_manager.execute_query(self.db_transportation, batch_validation_query, business_date)
+            
+            if non_processed_count == 0:
+                logging.info("✅ Batch control validation passed! All records are 'Processed'")
+                return True
+            else:
+                logging.error(f"❌ Batch control validation failed! Found {non_processed_count} records with non-'Processed' status")
+                return False
+                
+        except Exception as e:
+            logging.error(f"❌ Batch control validation failed with error: {e}")
+            return False
+    
+    def validate_bulk_plan_status(self, business_date: str) -> bool:
+        """Validate bulk plan status - should only be 'planned'."""
+        logging.info("📋 Validation Step 4 - Bulk Plan Status:")
+        
+        bulk_plan_validation_query = """
+        SELECT status FROM order_bulk_plan_status 
+        WHERE CONVERT(DATE, record_create_tms) = '{business_date}' 
+        AND direction = 'INBOUND' 
+        AND status != 'planned' 
+        ORDER BY record_update_tms DESC
+        """
+        
+        try:
+            non_planned_count = self.db_manager.execute_query(self.db_transportation, bulk_plan_validation_query, business_date)
+            
+            if non_planned_count == 0:
+                logging.info("✅ Bulk plan status validation passed! All records are 'planned'")
+                return True
+            else:
+                logging.error(f"❌ Bulk plan status validation failed! Found {non_planned_count} records with non-'planned' status")
+                return False
+                
+        except Exception as e:
+            logging.error(f"❌ Bulk plan status validation failed with error: {e}")
+            return False
+    
+    def collect_payload_data(self, business_date: str) -> Dict[str, Any]:
+        """Collect all data points for the payload."""
+        logging.info("📊 Collecting payload data points...")
+        
+        # Get mytr_orders_count (dealer_return count)
+        mytr_orders_query = "SELECT COUNT(*) FROM dealer_return WHERE plan_date = '{business_date}' AND deleted_flag <> 'Y'"
+        mytr_orders_count = self.db_manager.execute_query(self.db_mytr, mytr_orders_query, business_date)
+        
+        # Get rpa_count (RPA orders from transportation DB)
+        rpa_count_query = "SELECT COUNT(*) FROM order_header WHERE CONVERT(DATE, record_create_date) = '{business_date}' AND bulk_order_indicator = 'Y' AND order_source = 'RPA'"
+        rpa_count = self.db_manager.execute_query(self.db_transportation, rpa_count_query, business_date)
+        
+        # Get RPA_Inbound_Orders_timestamp from Azure blob (reuse from Task 1)
+        try:
+            rpa_regular_container = self.config['azure']['rpa_regular_container']
+            rpa_timestamp = self.blob_processor.get_file_timestamp(
+                business_date, rpa_regular_container, 'AB01TC.RPAOUT.txt'
+            )
+            if not rpa_timestamp:
+                rpa_timestamp = "N/A"  # Fallback if file not found
+        except Exception as e:
+            logging.warning(f"Could not get RPA timestamp from blob: {e}")
+            rpa_timestamp = "N/A"
+        
+        # Get MyTR_Orders_timestamp
+        mytr_timestamp_query = """
+        SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '{business_date}' 
+        AND release_type LIKE '%MYTR%'
+        """
+        mytr_timestamp = self.db_manager.execute_query(self.db_transportation, mytr_timestamp_query, business_date)
+        
+        # Get Transportation_Order_Service_timestamp
+        tos_timestamp_query = """
+        SELECT MAX(record_create_tms) AS "TOS Completion" 
+        FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, RECORD_CREATE_TMS) = '{business_date}' 
+        AND direction = 'INBOUND'
+        """
+        tos_timestamp = self.db_manager.execute_query(self.db_transportation, tos_timestamp_query, business_date)
+        
+        # Get Inbound_OTM_Bulk_Plan_Run_timestamp
+        bulk_plan_timestamp_query = """
+        SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+        FROM order_bulk_plan_status 
+        WHERE CONVERT(DATE, record_create_tms) = '{business_date}' 
+        AND direction = 'INBOUND'
+        """
+        bulk_plan_timestamp = self.db_manager.execute_query(self.db_transportation, bulk_plan_timestamp_query, business_date)
+        
+        return {
+            'mytr_orders_count': mytr_orders_count,
+            'rpa_count': rpa_count,
+            'RPA_Inbound_Orders_timestamp': rpa_timestamp,
+            'MyTR_Orders_timestamp': mytr_timestamp or "N/A",
+            'Transportation_Order_Service_timestamp': tos_timestamp or "N/A",
+            'Inbound_OTM_Bulk_Plan_Run_timestamp': bulk_plan_timestamp or "N/A"
+        }
+    
+    def run_task2(self) -> bool:
+        """Execute Task 2 inbound checking process."""
+        logging.info("🔄 STARTING TASK 2 - Inbound Operations Check")
+        logging.info("=" * 60)
+        
+        try:
+            # Check if it's the right time for Task 2
+            if not self.is_task2_time():
+                logging.info("⏰ Not yet time for Task 2 execution")
+                return False
+            
+            # Get business date
+            business_date = self.get_business_date()
+            logging.info(f"📅 Processing inbound data for date: {business_date}")
+            
+            # Step 1: Collect count data
+            mytr_dr, mytr_mnl, mytr_total = self.collect_data_counts(business_date)
+            
+            # Step 2: Validate counts
+            if not self.validate_counts(mytr_dr, mytr_mnl, mytr_total):
+                logging.error("❌ Count validation failed - stopping Task 2")
+                return False
+            
+            # Step 3: Validate RPA status
+            if not self.validate_rpa_status(business_date):
+                logging.error("❌ RPA status validation failed - stopping Task 2")
+                return False
+            
+            # Step 4: Validate batch control
+            if not self.validate_batch_control(business_date):
+                logging.error("❌ Batch control validation failed - stopping Task 2")
+                return False
+            
+            # Step 5: Validate bulk plan status
+            if not self.validate_bulk_plan_status(business_date):
+                logging.error("❌ Bulk plan status validation failed - stopping Task 2")
+                return False
+            
+            # All validations passed - collect payload data
+            logging.info("✅ All validations passed! Collecting payload data...")
+            payload_data = self.collect_payload_data(business_date)
+            
+            # Construct final payload
+            payload = {
+                "task": "Task2",
+                "status_color": "GREEN",
+                **payload_data
+            }
+            
+            logging.info(f"📤 Task 2 payload constructed:")
+            logging.info(json.dumps(payload, indent=2))
+            
+            # Send payload
+            success = self.payload_sender.send_payload(payload)
+            
+            if success:
+                logging.info("✅ Task 2 completed successfully!")
+                return True
+            else:
+                logging.error("❌ Failed to send Task 2 payload")
+                return False
+                
+        except Exception as e:
+            logging.error(f"❌ Task 2 failed with error: {e}")
+            return False
+
+
+def main():
+    """Main entry point for Task 2."""
+    print("🔄 TASK 2: INBOUND OPERATIONS CHECKER")
+    print("=" * 50)
+    print("Scheduled to run at 10:35 AM IST daily")
+    print()
+    
+    try:
+        config = load_config()
+        validate_config(config)
+        
+        # Add SQL configuration validation
+        required_sql_keys = ['sql.server', 'sql.username', 'sql.password', 'sql.db_mytr', 'sql.db_transportation', 'sql.db_rpa']
+        missing_keys = []
+        
+        for key in required_sql_keys:
+            keys = key.split('.')
+            temp_config = config
+            try:
+                for k in keys:
+                    temp_config = temp_config[k]
+            except KeyError:
+                missing_keys.append(key)
+        
+        if missing_keys:
+            raise ValueError(f"Missing SQL configuration keys: {', '.join(missing_keys)}")
+        
+        task2_checker = Task2InboundChecker(config)
+        success = task2_checker.run_task2()
+        
+        if success:
+            print("\n🎉 Task 2 completed successfully!")
+        else:
+            print("\n❌ Task 2 completed with issues - check logs for details")
+        
+        sys.exit(0 if success else 1)
+        
+    except ValueError as e:
+        print(f"Configuration error: {e}")
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\n🛑 Task 2 interrupted by user")
+        sys.exit(1)
+    except Exception as e:
+        logging.error(f"Fatal Task 2 error: {e}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

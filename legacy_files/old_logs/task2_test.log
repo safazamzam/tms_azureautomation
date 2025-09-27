@@ -1,0 +1,54 @@
+2025-09-26 17:44:49,524 - root - ERROR - Task 2 test runner failed: 'api'
+2025-09-26 17:45:04,877 - root - INFO - TESTING TASK 2 - Inbound Operations Check
+2025-09-26 17:45:04,878 - root - INFO - ============================================================
+2025-09-26 17:45:04,881 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 17:45:04,881 - root - INFO - Testing with business date: 2025-09-26
+2025-09-26 17:45:04,882 - root - INFO - Step 1: Collecting mock count data...
+2025-09-26 17:45:04,882 - root - INFO -   MyTR Dealer Return count: 85
+2025-09-26 17:45:04,882 - root - INFO -   MyTR Manual Orders count: 17
+2025-09-26 17:45:04,882 - root - INFO -   RPA Orders count: 452
+2025-09-26 17:45:04,882 - root - INFO -   Transportation Total count: 102
+2025-09-26 17:45:04,882 - root - INFO - Step 2: Validating counts...
+2025-09-26 17:45:04,882 - root - INFO - Count validation passed!
+2025-09-26 17:45:04,882 - root - INFO - Step 3: Mock RPA status validation...
+2025-09-26 17:45:04,882 - root - INFO - RPA status validation passed! (mocked)
+2025-09-26 17:45:04,882 - root - INFO - Step 4: Mock batch control validation...
+2025-09-26 17:45:04,883 - root - INFO - Batch control validation passed! (mocked)
+2025-09-26 17:45:04,883 - root - INFO - Step 5: Mock bulk plan validation...
+2025-09-26 17:45:04,883 - root - INFO - Bulk plan status validation passed! (mocked)
+2025-09-26 17:45:04,883 - root - INFO - Step 6: Collecting mock payload data...
+2025-09-26 17:45:04,884 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ia-tmsprod-rpa-blob-archive-regular?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '6f413c2e-9ad2-11f0-97b8-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 17:45:06,098 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'c8d8a304-401e-006d-77df-2eb13f000000'
+    'x-ms-client-request-id': '6f413c2e-9ad2-11f0-97b8-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 12:15:07 GMT'
+2025-09-26 17:45:06,100 - root - ERROR - Container 'ia-tmsprod-rpa-blob-archive-regular' not found
+2025-09-26 17:45:06,100 - root - INFO - Using mock RPA timestamp: 05:45 PM
+2025-09-26 17:45:06,101 - root - INFO - Task 2 test payload constructed:
+2025-09-26 17:45:06,101 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 452,
+  "RPA_Inbound_Orders_timestamp": "05:45 PM",
+  "MyTR_Orders_timestamp": "05:45 PM",
+  "Transportation_Order_Service_timestamp": "05:45 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "05:45 PM"
+}
+2025-09-26 17:45:15,501 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 17:45:15,502 - root - INFO - Task 2 test payload sent successfully!

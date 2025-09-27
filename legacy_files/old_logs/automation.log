@@ -1,0 +1,63 @@
+2025-09-25 23:58:07,322 - root - INFO - Starting automation script execution
+2025-09-25 23:58:07,323 - root - INFO - Step 0: Checking business time conditions
+2025-09-25 23:58:07,323 - root - INFO - Current Asia/Kolkata time: 2025-09-25 23:58:07 IST
+2025-09-25 23:58:07,323 - root - INFO - Business cutoff time: 2025-09-25 09:30:00 IST
+2025-09-25 23:58:07,323 - root - INFO - Is after business time cutoff: True
+2025-09-25 23:58:07,323 - root - INFO - Step 1: Monitoring New Relic logs for job completion (with retry mechanism)
+2025-09-25 23:58:07,323 - root - INFO - Starting New Relic log monitoring with 300s retry interval
+2025-09-25 23:58:07,327 - root - INFO - Maximum wait time: 14400s (4.0 hours)
+2025-09-25 23:58:07,327 - root - INFO - Attempt #1: Checking New Relic logs for job completion
+2025-09-25 23:58:08,755 - root - ERROR - New Relic API error: 404 Client Error: Not Found for url: https://api.newrelic.com/v1/accounts/4163072/query?nrql=SELECT+level%2C+message+FROM+Log+WHERE+allColumnSearch%28%27jdaPrePaidRpaJob+job+completed%27%2C+insensitive%3A+true%29+AND+level%3D%27INFO%27+SINCE+24+hours+ago
+2025-09-25 23:58:08,756 - root - ERROR - Error checking New Relic logs: 404 Client Error: Not Found for url: https://api.newrelic.com/v1/accounts/4163072/query?nrql=SELECT+level%2C+message+FROM+Log+WHERE+allColumnSearch%28%27jdaPrePaidRpaJob+job+completed%27%2C+insensitive%3A+true%29+AND+level%3D%27INFO%27+SINCE+24+hours+ago
+2025-09-25 23:58:08,758 - root - INFO - No job completion logs found yet. Elapsed time: 1s
+2025-09-25 23:58:08,758 - root - INFO - Next retry at: 00:03:08 (in 300s)
+2025-09-25 23:59:18,609 - root - INFO - Received signal 2. Setting interrupt flag...
+2025-09-25 23:59:18,785 - root - INFO - Interruption detected during wait period.
+2025-09-25 23:59:18,786 - root - INFO - New Relic monitoring stopped without finding expected logs. Exiting.
+2025-09-26 00:01:16,444 - root - INFO - Starting automation script execution
+2025-09-26 00:01:16,445 - root - INFO - Step 0: Checking business time conditions
+2025-09-26 00:01:16,445 - root - INFO - Current Asia/Kolkata time: 2025-09-26 00:01:16 IST
+2025-09-26 00:01:16,445 - root - INFO - Business cutoff time: 2025-09-26 09:30:00 IST
+2025-09-26 00:01:16,446 - root - INFO - Is after business time cutoff: False
+2025-09-26 00:01:16,446 - root - INFO - Current time is before business cutoff (09:30). Files are typically received after this time. Exiting.
+2025-09-26 00:11:25,045 - root - INFO - Starting automation script execution
+2025-09-26 00:11:25,046 - root - INFO - Step 0: Checking business time conditions
+2025-09-26 00:11:25,046 - root - INFO - Current Asia/Kolkata time: 2025-09-26 00:11:25 IST
+2025-09-26 00:11:25,046 - root - INFO - Business cutoff time: 2025-09-26 09:30:00 IST
+2025-09-26 00:11:25,046 - root - INFO - Is after business time cutoff: False
+2025-09-26 00:11:25,046 - root - INFO - Current time is before business cutoff (09:30). Files are typically received after this time. Exiting.
+2025-09-26 02:32:35,592 - root - INFO - Starting automation script execution
+2025-09-26 02:32:35,592 - root - INFO - Step 0: Checking business time conditions
+2025-09-26 02:32:35,593 - root - INFO - Current Asia/Kolkata time: 2025-09-26 02:32:35 IST
+2025-09-26 02:32:35,593 - root - INFO - Business cutoff time: 2025-09-26 09:30:00 IST
+2025-09-26 02:32:35,593 - root - INFO - Is after business time cutoff: False
+2025-09-26 02:32:35,593 - root - INFO - Current time is before business cutoff (09:30). Files are typically received after this time. Exiting.
+2025-09-26 02:33:00,025 - root - INFO - Starting automation script execution
+2025-09-26 02:33:00,025 - root - INFO - Step 0: Checking business time conditions
+2025-09-26 02:33:00,026 - root - INFO - Current Asia/Kolkata time: 2025-09-26 02:33:00 IST
+2025-09-26 02:33:00,026 - root - INFO - Business cutoff time: 2025-09-26 09:30:00 IST
+2025-09-26 02:33:00,026 - root - INFO - Is after business time cutoff: False
+2025-09-26 02:33:00,026 - root - INFO - Current time is before business cutoff (09:30). Files are typically received after this time. Exiting.
+2025-09-26 02:33:21,910 - root - INFO - Starting automation script execution
+2025-09-26 02:33:21,911 - root - INFO - Step 0: Checking business time conditions
+2025-09-26 02:33:21,911 - root - INFO - Current Asia/Kolkata time: 2025-09-26 02:33:21 IST
+2025-09-26 02:33:21,912 - root - INFO - Business cutoff time: 2025-09-26 09:30:00 IST
+2025-09-26 02:33:21,912 - root - INFO - Is after business time cutoff: False
+2025-09-26 02:33:21,912 - root - INFO - Current time is before business cutoff (09:30). Files are typically received after this time. Exiting.
+2025-09-26 06:14:29,683 - root - INFO - After business cutoff time, using current date: 2025-09-26
+2025-09-26 17:48:38,136 - root - INFO - Starting automation script execution
+2025-09-26 17:48:38,136 - root - INFO - Step 0: Checking business time conditions
+2025-09-26 17:48:38,137 - root - INFO - Current Asia/Kolkata time: 2025-09-26 17:48:38 IST
+2025-09-26 17:48:38,137 - root - INFO - Business cutoff time: 2025-09-26 00:01:00 IST
+2025-09-26 17:48:38,138 - root - INFO - Is after business time cutoff: True
+2025-09-26 17:48:38,138 - root - INFO - Step 1: Monitoring New Relic logs for job completion (with retry mechanism)
+2025-09-26 17:48:38,138 - root - INFO - Starting New Relic log monitoring with 300s retry interval
+2025-09-26 17:48:38,140 - root - INFO - Maximum wait time: 14400s (4.0 hours)
+2025-09-26 17:48:38,140 - root - INFO - Attempt #1: Checking New Relic logs for job completion
+2025-09-26 17:48:42,342 - root - INFO - Found regular job completion logs
+2025-09-26 17:48:42,343 - root - INFO - [OK] Job completion logs found after 4s (1 attempts)
+2025-09-26 17:48:42,343 - root - INFO - After business cutoff time, using current date: 2025-09-26
+2025-09-26 17:48:42,344 - root - INFO - Step 2: Checking Azure Blob Storage for files from business date: 2025-09-26
+2025-09-26 17:48:43,643 - root - WARNING - No file matching pattern 'AB01TE.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 17:48:43,952 - root - WARNING - No file matching pattern 'AB01TC.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 17:48:43,953 - root - ERROR - Missing required files: prepaid file, regular file

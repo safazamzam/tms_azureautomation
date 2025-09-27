@@ -1,0 +1,22 @@
+2025-09-27 00:38:22 - root - INFO - Logging initialized - Level: INFO
+2025-09-27 00:38:22 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-27.log
+2025-09-27 00:38:22 - __main__ - INFO - ============================================================
+2025-09-27 00:38:22 - __main__ - INFO - 📤 RUNNING TASK 3 - OUTBOUND OPERATIONS CHECK
+2025-09-27 00:38:22 - __main__ - INFO - ============================================================
+2025-09-27 00:38:23 - root - INFO - 🔄 STARTING TASK 3 - Outbound Operations Check
+2025-09-27 00:38:23 - root - INFO - ============================================================
+2025-09-27 00:38:23 - root - INFO - Current time (IST): 00:38
+2025-09-27 00:38:23 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-27 00:38:23 - root - INFO - Current time is before Task 3 cutoff (12:35)
+2025-09-27 00:38:23 - root - INFO - [TIME] Not yet time for Task 3 execution
+2025-09-27 00:39:01 - root - INFO - Logging initialized - Level: INFO
+2025-09-27 00:39:01 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-27.log
+2025-09-27 00:39:01 - __main__ - INFO - ============================================================
+2025-09-27 00:39:01 - __main__ - INFO - 📥 RUNNING TASK 2 - INBOUND OPERATIONS CHECK
+2025-09-27 00:39:01 - __main__ - INFO - ============================================================
+2025-09-27 00:39:01 - root - INFO - 🔄 STARTING TASK 2 - Inbound Operations Check
+2025-09-27 00:39:01 - root - INFO - ============================================================
+2025-09-27 00:39:01 - root - INFO - Current time (IST): 00:39
+2025-09-27 00:39:01 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-27 00:39:01 - root - INFO - Current time is before Task 2 cutoff (10:35)
+2025-09-27 00:39:01 - root - INFO - [TIME] Not yet time for Task 2 execution

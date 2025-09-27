@@ -1,0 +1,34 @@
+2025-09-26 06:09:43,892 - root - INFO - ============================================================
+2025-09-26 06:09:43,892 - root - INFO - Step 1: Checking New Relic logs for job completion
+2025-09-26 06:09:48,131 - root - INFO - Found regular job completion logs
+2025-09-26 06:09:48,134 - root - INFO - Step 2: Checking Azure Blob Storage for files from date: 2025-09-26
+2025-09-26 06:09:49,858 - root - WARNING - No file matching pattern 'AB01TE.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 06:09:50,129 - root - WARNING - No file matching pattern 'AB01TC.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 06:09:50,130 - root - WARNING - Missing files: prepaid file, regular file
+2025-09-26 06:09:50,131 - root - INFO - Using mock prepaid time: 06:09 AM
+2025-09-26 06:09:50,131 - root - INFO - Using mock regular time: 06:09 AM
+2025-09-26 06:09:50,131 - root - INFO - Step 3: Constructing test payload
+2025-09-26 06:09:50,131 - root - INFO - Test payload constructed: {
+  "task": "Task1",
+  "RegularFile": "06:09 AM",
+  "PrepaidFile": "06:09 AM"
+}
+2025-09-26 06:09:50,131 - root - INFO - Step 4: Ready to send payload
+2025-09-26 06:10:04,088 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 16:17:34,940 - root - INFO - ============================================================
+2025-09-26 16:17:34,941 - root - INFO - Step 1: Checking New Relic logs for job completion
+2025-09-26 16:17:38,701 - root - INFO - Found regular job completion logs
+2025-09-26 16:17:38,703 - root - INFO - Step 2: Checking Azure Blob Storage for files from date: 2025-09-26
+2025-09-26 16:17:40,211 - root - WARNING - No file matching pattern 'AB01TE.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 16:17:40,481 - root - WARNING - No file matching pattern 'AB01TC.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 16:17:40,482 - root - WARNING - Missing files: prepaid file, regular file
+2025-09-26 16:17:40,482 - root - INFO - Using mock prepaid time: 04:17 PM
+2025-09-26 16:17:40,482 - root - INFO - Using mock regular time: 04:17 PM
+2025-09-26 16:17:40,482 - root - INFO - Step 3: Constructing test payload
+2025-09-26 16:17:40,483 - root - INFO - Test payload constructed: {
+  "task": "Task1",
+  "RegularFile": "04:17 PM",
+  "PrepaidFile": "04:17 PM"
+}
+2025-09-26 16:17:40,483 - root - INFO - Step 4: Ready to send payload
+2025-09-26 16:18:02,622 - root - INFO - Payload sent successfully. Status: 202

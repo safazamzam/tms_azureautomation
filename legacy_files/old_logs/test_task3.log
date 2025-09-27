@@ -1,0 +1,206 @@
+2025-09-26 07:15:21,482 - root - INFO - ============================================================
+2025-09-26 07:15:21,483 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 07:15:21,533 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ia-tmsprod-rpa-blob-archive-regular?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '769f7922-9a7a-11f0-b697-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 07:15:23,646 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '4ba9ccc1-101e-004f-3487-2e7420000000'
+    'x-ms-client-request-id': '769f7922-9a7a-11f0-b697-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 01:45:24 GMT'
+2025-09-26 07:15:23,648 - root - ERROR - Container 'ia-tmsprod-rpa-blob-archive-regular' not found
+2025-09-26 07:15:23,648 - root - INFO - Using mock RPA timestamp: 07:10 PM
+2025-09-26 07:15:23,651 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "07:10 PM",
+  "MyTR_Orders_timestamp": "10:00 PM",
+  "Transportation_Order_Service_timestamp": "10:10 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "10:20 PM",
+  "Order_Selector": "10:20 PM",
+  "Aggergation": "10:20 PM",
+  "Outbound_TOS": "10:20 PM",
+  "Outbound_OTM": "10:20 PM"
+}
+2025-09-26 07:15:36,503 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 07:22:00,145 - root - INFO - ============================================================
+2025-09-26 07:22:00,146 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 07:22:00,221 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ia-tmsprod-rpa-blob-archive-regular?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '6442488b-9a7b-11f0-82df-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 07:22:02,269 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'ed391095-e01e-0039-4a88-2efe68000000'
+    'x-ms-client-request-id': '6442488b-9a7b-11f0-82df-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 01:52:03 GMT'
+2025-09-26 07:22:02,274 - root - ERROR - Container 'ia-tmsprod-rpa-blob-archive-regular' not found
+2025-09-26 07:22:02,274 - root - INFO - Using mock RPA timestamp: 07:10 PM
+2025-09-26 07:22:02,279 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "07:10 PM",
+  "MyTR_Orders_timestamp": "10:00 PM",
+  "Transportation_Order_Service_timestamp": "10:10 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "10:20 PM",
+  "Order_Selector": "10:20 PM",
+  "Aggergation": "10:20 PM",
+  "Outbound_TOS": "10:20 PM",
+  "Outbound_OTM": "10:20 PM"
+}
+2025-09-26 07:22:08,852 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 17:18:07,288 - root - INFO - ============================================================
+2025-09-26 17:18:07,288 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 17:18:07,320 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ia-tmsprod-rpa-blob-archive-regular?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': 'ab1c8c9a-9ace-11f0-97d6-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 17:18:08,874 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '0834eab8-e01e-0080-77db-2efa72000000'
+    'x-ms-client-request-id': 'ab1c8c9a-9ace-11f0-97d6-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 11:48:10 GMT'
+2025-09-26 17:18:08,876 - root - ERROR - Container 'ia-tmsprod-rpa-blob-archive-regular' not found
+2025-09-26 17:18:08,877 - root - INFO - Using mock RPA timestamp: 07:10 PM
+2025-09-26 17:18:08,879 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "07:10 PM",
+  "MyTR_Orders_timestamp": "10:00 PM",
+  "Transportation_Order_Service_timestamp": "10:10 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "10:20 PM",
+  "Order_Selector": "10:20 PM",
+  "Aggergation": "10:20 PM",
+  "Outbound_TOS": "10:20 PM",
+  "Outbound_OTM": "10:20 PM"
+}
+2025-09-26 17:50:30,118 - root - INFO - ============================================================
+2025-09-26 17:50:30,118 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 17:50:30,141 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ia-tmsprod-rpa-blob-archive-regular?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '311f83d9-9ad3-11f0-a5e7-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 17:50:31,381 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'e66c631d-501e-005e-1fdf-2eee94000000'
+    'x-ms-client-request-id': '311f83d9-9ad3-11f0-a5e7-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 12:20:33 GMT'
+2025-09-26 17:50:31,383 - root - ERROR - Container 'ia-tmsprod-rpa-blob-archive-regular' not found
+2025-09-26 17:50:31,384 - root - INFO - Using mock RPA timestamp: 07:10 PM
+2025-09-26 17:50:31,386 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "07:10 PM",
+  "MyTR_Orders_timestamp": "10:00 PM",
+  "Transportation_Order_Service_timestamp": "10:10 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "10:20 PM",
+  "Order_Selector": "10:20 PM",
+  "Aggergation": "10:20 PM",
+  "Outbound_TOS": "10:20 PM",
+  "Outbound_OTM": "10:20 PM"
+}
+2025-09-26 17:50:37,520 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 17:51:14,145 - root - INFO - [TEST] TESTING TASK 3 - Outbound Operations Check
+2025-09-26 17:51:14,146 - root - INFO - ============================================================
+2025-09-26 17:51:14,146 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 17:51:14,146 - root - INFO - [DATE] Testing with business date: 2025-09-26
+2025-09-26 17:51:14,147 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 17:51:14,147 - root - INFO - [CHECK] [TEST] Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 17:51:14,147 - root - INFO - [OK] [TEST] Mock New Relic check passed - orderlines completion confirmed!
+2025-09-26 17:51:14,147 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 17:51:14,147 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 17:51:14,147 - root - INFO - [OK] Order Selector validation passed! (mocked)
+2025-09-26 17:51:14,148 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 17:51:14,148 - root - INFO - [OK] Aggregation Service validation passed! (mocked)
+2025-09-26 17:51:14,148 - root - INFO - [STEP] Step 3: Archive Count Match Validation...
+2025-09-26 17:51:14,148 - root - INFO - [OK] Archive Count Match validation passed! (mocked)
+2025-09-26 17:51:14,148 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 17:51:14,148 - root - INFO - [OK] Outbound Batch Control validation passed! (mocked)
+2025-09-26 17:51:14,148 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 17:51:14,148 - root - INFO - [OK] Bulk Plan Status validation passed! (mocked)
+2025-09-26 17:51:14,148 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 17:51:14,148 - root - INFO - [OK] OTM Bulk Plan File validation passed! (mocked)
+2025-09-26 17:51:14,148 - root - INFO - [OK] All Task 3 validations passed! Collecting timestamps...
+2025-09-26 17:51:14,148 - root - INFO - [DATA] Collecting mock timestamps...
+2025-09-26 17:51:14,149 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ia-tmsprod-rpa-blob-archive-regular?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '4b5aa770-9ad3-11f0-95c7-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 17:51:15,380 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'dd935f31-b01e-0079-76e0-2ef950000000'
+    'x-ms-client-request-id': '4b5aa770-9ad3-11f0-95c7-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 12:21:16 GMT'
+2025-09-26 17:51:15,382 - root - ERROR - Container 'ia-tmsprod-rpa-blob-archive-regular' not found
+2025-09-26 17:51:15,382 - root - INFO - Using mock RPA timestamp: 07:10 PM
+2025-09-26 17:51:15,383 - root - INFO - [SEND] Task 3 test payload constructed:
+2025-09-26 17:51:15,383 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "07:10 PM",
+  "MyTR_Orders_timestamp": "10:00 PM",
+  "Transportation_Order_Service_timestamp": "10:10 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "10:20 PM",
+  "Order_Selector": "10:20 PM",
+  "Aggergation": "10:20 PM",
+  "Outbound_TOS": "10:20 PM",
+  "Outbound_OTM": "10:20 PM"
+}
+2025-09-26 17:51:20,429 - root - INFO - [STEP] Task 3 test payload NOT sent (user choice)
+2025-09-26 17:51:20,429 - root - INFO - Test completed successfully without sending payload

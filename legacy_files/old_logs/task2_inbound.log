@@ -1,0 +1,462 @@
+2025-09-26 17:55:13,835 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 17:55:15,181 - root - ERROR - Database query failed for tms-otm-mytr-db: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'your_sql_username'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'your_sql_username'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+2025-09-26 17:55:15,182 - root - ERROR - Error testing SQL logging: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'your_sql_username'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'your_sql_username'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+2025-09-26 17:57:55,601 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 17:57:56,904 - root - ERROR - Database query failed for tms-otm-mytr-db: ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'shifthandoveradmin\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "tms-otm-mytr-db" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'shifthandoveradmin\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "tms-otm-mytr-db" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)')
+2025-09-26 17:57:56,905 - root - ERROR - Error testing SQL logging: ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'shifthandoveradmin\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "tms-otm-mytr-db" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'shifthandoveradmin\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "tms-otm-mytr-db" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)')
+2025-09-26 20:22:21,048 - root - INFO - ============================================================
+2025-09-26 20:22:21,049 - root - INFO - Current time (IST): 20:22
+2025-09-26 20:22:21,049 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:22:21,049 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:22:21,049 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:22:21,050 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:22:23,987 - root - ERROR - Database query failed for tms-otm-mytr-db: ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'plan_date'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'deleted_flag'. (207)")
+2025-09-26 20:22:23,987 - root - ERROR - [ERROR] Task 2 failed with error: ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'plan_date'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'deleted_flag'. (207)")
+2025-09-26 20:22:36,865 - root - INFO - ============================================================
+2025-09-26 20:22:36,865 - root - INFO - Current time (IST): 20:22
+2025-09-26 20:22:36,866 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:22:36,866 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:22:36,866 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:22:36,866 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:22:39,787 - root - ERROR - Database query failed for tms-otm-mytr-db: ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'plan_date'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'deleted_flag'. (207)")
+2025-09-26 20:22:39,787 - root - ERROR - [ERROR] Task 2 failed with error: ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'plan_date'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'deleted_flag'. (207)")
+2025-09-26 20:27:12,752 - root - INFO - ============================================================
+2025-09-26 20:27:12,753 - root - INFO - Current time (IST): 20:27
+2025-09-26 20:27:12,753 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:27:12,754 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:27:12,754 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:27:12,754 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:27:15,465 - root - INFO - Count query result: 85
+2025-09-26 20:27:15,933 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:27:16,395 - root - INFO - Count query result: 17
+2025-09-26 20:27:16,854 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:27:19,721 - root - ERROR - Database query failed for tms-otm-trasportation-order-db: ('42S02', "[42S02] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'BATCH_CONTROL'. (208) (SQLExecDirectW)")
+2025-09-26 20:27:19,721 - root - ERROR - [ERROR] Task 2 failed with error: ('42S02', "[42S02] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'BATCH_CONTROL'. (208) (SQLExecDirectW)")
+2025-09-26 20:29:45,885 - root - INFO - ============================================================
+2025-09-26 20:29:45,885 - root - INFO - Current time (IST): 20:29
+2025-09-26 20:29:45,885 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:29:45,886 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:29:45,887 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:29:45,887 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:29:48,593 - root - INFO - Count query result: 85
+2025-09-26 20:29:49,051 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:29:49,506 - root - INFO - Count query result: 17
+2025-09-26 20:29:49,962 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:29:52,576 - root - INFO - Count query result: 4
+2025-09-26 20:29:53,054 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:29:53,055 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:29:53,055 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:29:53,056 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:29:53,056 - root - INFO -   Expected Total: 102
+2025-09-26 20:29:53,057 - root - INFO -   Actual Total: 4
+2025-09-26 20:29:53,057 - root - ERROR - [ERROR] Count validation failed! Expected 102, got 4
+2025-09-26 20:29:53,058 - root - ERROR - [ERROR] Count validation failed - stopping Task 2
+2025-09-26 20:30:44,708 - root - INFO - ============================================================
+2025-09-26 20:30:44,709 - root - INFO - Current time (IST): 20:30
+2025-09-26 20:30:44,709 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:30:44,710 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:30:44,710 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:30:44,711 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:30:47,402 - root - INFO - Count query result: 85
+2025-09-26 20:30:47,866 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:30:48,325 - root - INFO - Count query result: 17
+2025-09-26 20:30:48,786 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:30:51,401 - root - INFO - Count query result: 4
+2025-09-26 20:30:51,872 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:30:51,873 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:30:51,873 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:30:51,874 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:30:51,874 - root - INFO -   Expected Total: 102
+2025-09-26 20:30:51,874 - root - INFO -   Actual Total: 4
+2025-09-26 20:30:51,874 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 20:30:51,875 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 20:30:54,519 - root - INFO - Count query result: 27
+2025-09-26 20:30:54,980 - root - ERROR - [ERROR] RPA status validation failed! Found 27 records with non-'sent' status
+2025-09-26 20:30:54,980 - root - ERROR - [ERROR] RPA status validation failed - stopping Task 2
+2025-09-26 20:31:30,860 - root - INFO - ============================================================
+2025-09-26 20:31:30,860 - root - INFO - Current time (IST): 20:31
+2025-09-26 20:31:30,860 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:31:30,861 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:31:30,861 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:31:30,861 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:31:33,553 - root - INFO - Count query result: 85
+2025-09-26 20:31:34,017 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:31:34,486 - root - INFO - Count query result: 17
+2025-09-26 20:31:34,950 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:31:37,524 - root - INFO - Count query result: 4
+2025-09-26 20:31:37,985 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:31:37,986 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:31:37,986 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:31:37,987 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:31:37,988 - root - INFO -   Expected Total: 102
+2025-09-26 20:31:37,988 - root - INFO -   Actual Total: 4
+2025-09-26 20:31:37,989 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 20:31:37,989 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 20:31:40,585 - root - INFO - Count query result: 27
+2025-09-26 20:31:41,045 - root - ERROR - [ERROR] RPA status validation failed! Found 27 records with non-'sent' status
+2025-09-26 20:31:41,046 - root - ERROR - [ERROR] RPA status validation failed - stopping Task 2
+2025-09-26 20:32:26,296 - root - INFO - ============================================================
+2025-09-26 20:32:26,296 - root - INFO - Current time (IST): 20:32
+2025-09-26 20:32:26,296 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:32:26,297 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:32:26,297 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:32:26,297 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:32:29,041 - root - INFO - Count query result: 85
+2025-09-26 20:32:29,506 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:32:29,971 - root - INFO - Count query result: 17
+2025-09-26 20:32:30,435 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:32:32,996 - root - INFO - Count query result: 4
+2025-09-26 20:32:33,454 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:32:33,455 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:32:33,455 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:32:33,456 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:32:33,456 - root - INFO -   Expected Total: 102
+2025-09-26 20:32:33,456 - root - INFO -   Actual Total: 4
+2025-09-26 20:32:33,457 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 20:32:33,457 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 20:32:36,046 - root - INFO - Count query result: 27
+2025-09-26 20:32:36,500 - root - INFO - [OK] RPA status validation passed! Found 27 non-'sent' records (within tolerance of 45)
+2025-09-26 20:32:36,501 - root - INFO - [STEP] Validation Step 3 - Batch Control Status:
+2025-09-26 20:32:36,962 - root - INFO - Count query result: 0
+2025-09-26 20:32:37,421 - root - INFO - [OK] Batch control validation passed! All records are 'Processed'
+2025-09-26 20:32:37,421 - root - INFO - [STEP] Validation Step 4 - Bulk Plan Status:
+2025-09-26 20:32:37,896 - root - INFO - Count query result: 0
+2025-09-26 20:32:38,354 - root - INFO - [OK] Bulk plan status validation passed! All records are 'planned'
+2025-09-26 20:32:38,354 - root - INFO - [OK] All validations passed! Collecting payload data...
+2025-09-26 20:32:38,355 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 20:32:38,818 - root - INFO - Count query result: 85
+2025-09-26 20:32:39,744 - root - INFO - Count query result: 412
+2025-09-26 20:32:40,200 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/2025-09-26?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': 'd8b0b513-9ae9-11f0-835c-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:32:41,439 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '5334674e-101e-0012-59f6-2e7ea4000000'
+    'x-ms-client-request-id': 'd8b0b513-9ae9-11f0-835c-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 15:02:42 GMT'
+2025-09-26 20:32:41,441 - root - ERROR - Container '2025-09-26' not found
+2025-09-26 20:32:41,441 - root - INFO - [DATA] Executing MyTR Orders timestamp query:
+2025-09-26 20:32:41,441 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND RELEASE_TYPE LIKE '%MYTR%'
+        
+2025-09-26 20:32:41,909 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:32:42,367 - root - INFO - [DATA] MyTR Orders timestamp result: 02:30 PM
+2025-09-26 20:32:42,368 - root - INFO - [DATA] Executing Transportation Order Service timestamp query:
+2025-09-26 20:32:42,368 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) AS "TOS Completion" 
+        FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND DIRECTION = 'INBOUND'
+        
+2025-09-26 20:32:42,832 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:32:43,290 - root - INFO - [DATA] Transportation Order Service timestamp result: 02:30 PM
+2025-09-26 20:32:43,290 - root - INFO - [DATA] Executing Inbound OTM Bulk Plan timestamp query:
+2025-09-26 20:32:43,291 - root - INFO - SQL: 
+        SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+        FROM order_bulk_plan_status 
+        WHERE CONVERT(DATE, record_create_tms) = '2025-09-26' 
+        AND direction = 'INBOUND'
+        
+2025-09-26 20:32:43,761 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 20:32:44,219 - root - INFO - [DATA] Inbound OTM Bulk Plan timestamp result: 03:30 PM
+2025-09-26 20:32:44,219 - root - INFO - [SEND] Task 2 payload constructed:
+2025-09-26 20:32:44,219 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 412,
+  "RPA_Inbound_Orders_timestamp": "N/A",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM"
+}
+2025-09-26 20:32:46,184 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 20:32:46,185 - root - INFO - [OK] Task 2 completed successfully!
+2025-09-26 20:38:58,790 - root - INFO - ============================================================
+2025-09-26 20:38:58,790 - root - INFO - Current time (IST): 20:38
+2025-09-26 20:38:58,790 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:38:58,791 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:38:58,791 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:38:58,791 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:39:01,442 - root - INFO - Count query result: 85
+2025-09-26 20:39:01,956 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:39:02,415 - root - INFO - Count query result: 17
+2025-09-26 20:39:02,870 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:39:05,418 - root - INFO - Count query result: 4
+2025-09-26 20:39:05,874 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:39:05,875 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:39:05,876 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:39:05,876 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:39:05,877 - root - INFO -   Expected Total: 102
+2025-09-26 20:39:05,878 - root - INFO -   Actual Total: 4
+2025-09-26 20:39:05,878 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 20:39:05,878 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 20:39:08,466 - root - INFO - Count query result: 27
+2025-09-26 20:39:08,929 - root - INFO - [OK] RPA status validation passed! Found 27 non-'sent' records (within tolerance of 45)
+2025-09-26 20:39:08,930 - root - INFO - [STEP] Validation Step 3 - Batch Control Status:
+2025-09-26 20:39:09,384 - root - INFO - Count query result: 0
+2025-09-26 20:39:09,841 - root - INFO - [OK] Batch control validation passed! All records are 'Processed'
+2025-09-26 20:39:09,842 - root - INFO - [STEP] Validation Step 4 - Bulk Plan Status:
+2025-09-26 20:39:10,295 - root - INFO - Count query result: 0
+2025-09-26 20:39:10,750 - root - INFO - [OK] Bulk plan status validation passed! All records are 'planned'
+2025-09-26 20:39:10,751 - root - INFO - [OK] All validations passed! Collecting payload data...
+2025-09-26 20:39:10,752 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 20:39:11,209 - root - INFO - Count query result: 85
+2025-09-26 20:39:12,131 - root - INFO - Count query result: 412
+2025-09-26 20:39:12,594 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/2025-09-26?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': 'c29336f0-9aea-11f0-8f72-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:39:13,836 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 404
+Response headers:
+    'Content-Length': '225'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'bab4a10d-801e-005d-10f7-2e0ff0000000'
+    'x-ms-client-request-id': 'c29336f0-9aea-11f0-8f72-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'x-ms-error-code': 'ContainerNotFound'
+    'Date': 'Fri, 26 Sep 2025 15:09:15 GMT'
+2025-09-26 20:39:13,837 - root - ERROR - Container '2025-09-26' not found
+2025-09-26 20:39:13,838 - root - INFO - Blob timestamp not found, using RPA database timestamp as fallback
+2025-09-26 20:39:14,335 - root - INFO - Timestamp query result (IST): 01:02 PM
+2025-09-26 20:39:14,797 - root - INFO - [DATA] Executing MyTR Orders timestamp query:
+2025-09-26 20:39:14,798 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND RELEASE_TYPE LIKE '%MYTR%'
+        
+2025-09-26 20:39:15,252 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:39:15,710 - root - INFO - [DATA] MyTR Orders timestamp result: 02:30 PM
+2025-09-26 20:39:15,710 - root - INFO - [DATA] Executing Transportation Order Service timestamp query:
+2025-09-26 20:39:15,710 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) AS "TOS Completion" 
+        FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND DIRECTION = 'INBOUND'
+        
+2025-09-26 20:39:16,166 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:39:16,621 - root - INFO - [DATA] Transportation Order Service timestamp result: 02:30 PM
+2025-09-26 20:39:16,621 - root - INFO - [DATA] Executing Inbound OTM Bulk Plan timestamp query:
+2025-09-26 20:39:16,621 - root - INFO - SQL: 
+        SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+        FROM order_bulk_plan_status 
+        WHERE CONVERT(DATE, record_create_tms) = '2025-09-26' 
+        AND direction = 'INBOUND'
+        
+2025-09-26 20:39:17,077 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 20:39:17,531 - root - INFO - [DATA] Inbound OTM Bulk Plan timestamp result: 03:30 PM
+2025-09-26 20:39:17,532 - root - INFO - [SEND] Task 2 payload constructed:
+2025-09-26 20:39:17,532 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 412,
+  "RPA_Inbound_Orders_timestamp": "01:02 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM"
+}
+2025-09-26 20:39:19,235 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 20:39:19,235 - root - INFO - [OK] Task 2 completed successfully!
+2025-09-26 20:45:13,685 - root - INFO - ============================================================
+2025-09-26 20:45:13,685 - root - INFO - Current time (IST): 20:45
+2025-09-26 20:45:13,686 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:45:13,686 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:45:13,686 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:45:13,686 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:45:16,392 - root - INFO - Count query result: 85
+2025-09-26 20:45:16,849 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:45:17,309 - root - INFO - Count query result: 17
+2025-09-26 20:45:17,770 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:45:20,409 - root - INFO - Count query result: 4
+2025-09-26 20:45:20,869 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:45:20,870 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:45:20,871 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:45:20,871 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:45:20,872 - root - INFO -   Expected Total: 102
+2025-09-26 20:45:20,872 - root - INFO -   Actual Total: 4
+2025-09-26 20:45:20,873 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 20:45:20,873 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 20:45:23,428 - root - INFO - Count query result: 27
+2025-09-26 20:45:23,881 - root - INFO - [OK] RPA status validation passed! Found 27 non-'sent' records (within tolerance of 45)
+2025-09-26 20:45:23,882 - root - INFO - [STEP] Validation Step 3 - Batch Control Status:
+2025-09-26 20:45:24,344 - root - INFO - Count query result: 0
+2025-09-26 20:45:24,808 - root - INFO - [OK] Batch control validation passed! All records are 'Processed'
+2025-09-26 20:45:24,808 - root - INFO - [STEP] Validation Step 4 - Bulk Plan Status:
+2025-09-26 20:45:25,271 - root - INFO - Count query result: 0
+2025-09-26 20:45:25,735 - root - INFO - [OK] Bulk plan status validation passed! All records are 'planned'
+2025-09-26 20:45:25,735 - root - INFO - [OK] All validations passed! Collecting payload data...
+2025-09-26 20:45:25,736 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 20:45:26,195 - root - INFO - Count query result: 85
+2025-09-26 20:45:27,112 - root - INFO - Count query result: 412
+2025-09-26 20:45:27,567 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': 'a2139165-9aeb-11f0-814e-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:45:28,849 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'ca8061fe-001e-000e-1bf8-2e2cc4000000'
+    'x-ms-client-request-id': 'a2139165-9aeb-11f0-814e-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:15:30 GMT'
+2025-09-26 20:45:28,851 - root - WARNING - No file matching pattern 'AB01TC.RPAOUT.txt' found in container 'ho-logs-files' for date 2025-09-26
+2025-09-26 20:45:28,851 - root - INFO - [DATA] Executing MyTR Orders timestamp query:
+2025-09-26 20:45:28,852 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND RELEASE_TYPE LIKE '%MYTR%'
+        
+2025-09-26 20:45:29,315 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:45:29,778 - root - INFO - [DATA] MyTR Orders timestamp result: 02:30 PM
+2025-09-26 20:45:29,778 - root - INFO - [DATA] Executing Transportation Order Service timestamp query:
+2025-09-26 20:45:29,779 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) AS "TOS Completion" 
+        FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND DIRECTION = 'INBOUND'
+        
+2025-09-26 20:45:30,241 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:45:30,704 - root - INFO - [DATA] Transportation Order Service timestamp result: 02:30 PM
+2025-09-26 20:45:30,705 - root - INFO - [DATA] Executing Inbound OTM Bulk Plan timestamp query:
+2025-09-26 20:45:30,705 - root - INFO - SQL: 
+        SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+        FROM order_bulk_plan_status 
+        WHERE CONVERT(DATE, record_create_tms) = '2025-09-26' 
+        AND direction = 'INBOUND'
+        
+2025-09-26 20:45:31,167 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 20:45:31,630 - root - INFO - [DATA] Inbound OTM Bulk Plan timestamp result: 03:30 PM
+2025-09-26 20:45:31,631 - root - INFO - [SEND] Task 2 payload constructed:
+2025-09-26 20:45:31,631 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 412,
+  "RPA_Inbound_Orders_timestamp": "N/A",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM"
+}
+2025-09-26 20:45:33,200 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 20:45:33,201 - root - INFO - [OK] Task 2 completed successfully!
+2025-09-26 20:46:44,348 - root - INFO - ============================================================
+2025-09-26 20:46:44,348 - root - INFO - Current time (IST): 20:46
+2025-09-26 20:46:44,348 - root - INFO - Task 2 cutoff time: 10:35
+2025-09-26 20:46:44,348 - root - INFO - After Task 2 cutoff, using current date: 2025-09-26
+2025-09-26 20:46:44,348 - root - INFO - [DATE] Processing inbound data for date: 2025-09-26
+2025-09-26 20:46:44,349 - root - INFO - [DATA] Collecting data counts from databases...
+2025-09-26 20:46:47,021 - root - INFO - Count query result: 85
+2025-09-26 20:46:47,481 - root - INFO - MyTR Dealer Return count: 85
+2025-09-26 20:46:48,244 - root - INFO - Count query result: 17
+2025-09-26 20:46:48,703 - root - INFO - MyTR Manual Orders count: 17
+2025-09-26 20:46:51,312 - root - INFO - Count query result: 4
+2025-09-26 20:46:51,766 - root - INFO - Transportation MyTR Total Orders count: 4
+2025-09-26 20:46:51,766 - root - INFO - [STEP] Validation Step 1 - Count Matching:
+2025-09-26 20:46:51,767 - root - INFO -   MyTR DR Count: 85
+2025-09-26 20:46:51,767 - root - INFO -   MyTR Manual Count: 17
+2025-09-26 20:46:51,767 - root - INFO -   Expected Total: 102
+2025-09-26 20:46:51,768 - root - INFO -   Actual Total: 4
+2025-09-26 20:46:51,768 - root - INFO - [OK] Count validation passed! (Test mode - data exists)
+2025-09-26 20:46:51,768 - root - INFO - [STEP] Validation Step 2 - RPA Status:
+2025-09-26 20:46:54,332 - root - INFO - Count query result: 27
+2025-09-26 20:46:54,788 - root - INFO - [OK] RPA status validation passed! Found 27 non-'sent' records (within tolerance of 45)
+2025-09-26 20:46:54,788 - root - INFO - [STEP] Validation Step 3 - Batch Control Status:
+2025-09-26 20:46:55,242 - root - INFO - Count query result: 0
+2025-09-26 20:46:55,739 - root - INFO - [OK] Batch control validation passed! All records are 'Processed'
+2025-09-26 20:46:55,740 - root - INFO - [STEP] Validation Step 4 - Bulk Plan Status:
+2025-09-26 20:46:56,194 - root - INFO - Count query result: 0
+2025-09-26 20:46:56,649 - root - INFO - [OK] Bulk plan status validation passed! All records are 'planned'
+2025-09-26 20:46:56,650 - root - INFO - [OK] All validations passed! Collecting payload data...
+2025-09-26 20:46:56,650 - root - INFO - [DATA] Collecting payload data points...
+2025-09-26 20:46:57,109 - root - INFO - Count query result: 85
+2025-09-26 20:46:58,027 - root - INFO - Count query result: 412
+2025-09-26 20:46:58,485 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': 'd8448a0f-9aeb-11f0-9496-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:46:59,954 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '51076f67-e01e-0016-15f8-2ef3a3000000'
+    'x-ms-client-request-id': 'd8448a0f-9aeb-11f0-9496-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:17:01 GMT'
+2025-09-26 20:46:59,957 - root - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 20:46:59,958 - root - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 20:46:59,958 - root - INFO - [DATA] Executing MyTR Orders timestamp query:
+2025-09-26 20:46:59,958 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND RELEASE_TYPE LIKE '%MYTR%'
+        
+2025-09-26 20:47:00,412 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:47:00,867 - root - INFO - [DATA] MyTR Orders timestamp result: 02:30 PM
+2025-09-26 20:47:00,868 - root - INFO - [DATA] Executing Transportation Order Service timestamp query:
+2025-09-26 20:47:00,868 - root - INFO - SQL: 
+        SELECT MAX(RECORD_CREATE_TMS) AS "TOS Completion" 
+        FROM ORDER_BATCH_CONTROL 
+        WHERE CONVERT(DATE, BATCH_DATE) = '2025-09-26' 
+        AND DIRECTION = 'INBOUND'
+        
+2025-09-26 20:47:01,324 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:47:01,779 - root - INFO - [DATA] Transportation Order Service timestamp result: 02:30 PM
+2025-09-26 20:47:01,779 - root - INFO - [DATA] Executing Inbound OTM Bulk Plan timestamp query:
+2025-09-26 20:47:01,780 - root - INFO - SQL: 
+        SELECT MAX(record_update_tms) AS "BulkPlan Completion" 
+        FROM order_bulk_plan_status 
+        WHERE CONVERT(DATE, record_create_tms) = '2025-09-26' 
+        AND direction = 'INBOUND'
+        
+2025-09-26 20:47:02,235 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 20:47:02,689 - root - INFO - [DATA] Inbound OTM Bulk Plan timestamp result: 03:30 PM
+2025-09-26 20:47:02,690 - root - INFO - [SEND] Task 2 payload constructed:
+2025-09-26 20:47:02,690 - root - INFO - {
+  "task": "Task2",
+  "status_color": "GREEN",
+  "mytr_orders_count": 85,
+  "rpa_count": 412,
+  "RPA_Inbound_Orders_timestamp": "08:46 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM"
+}
+2025-09-26 20:47:04,321 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 20:47:04,322 - root - INFO - [OK] Task 2 completed successfully!

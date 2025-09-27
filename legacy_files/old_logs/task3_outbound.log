@@ -1,0 +1,273 @@
+2025-09-26 20:35:00,649 - root - INFO - ============================================================
+2025-09-26 20:35:00,650 - root - INFO - Current time (IST): 20:35
+2025-09-26 20:35:00,650 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 20:35:00,650 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 20:35:00,650 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 20:35:00,650 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 20:35:00,651 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 20:35:00,652 - root - INFO - Attempt 1: Checking New Relic for orderlines completion logs...
+2025-09-26 20:35:02,081 - root - ERROR - Unexpected GraphQL response structure: {'errors': [{'message': 'Parsing failed at `"\n        `', 'locations': [{'line': 5, 'column': 35}]}]}
+2025-09-26 20:35:02,081 - root - INFO - No orderlines completion logs found in New Relic
+2025-09-26 20:50:49,554 - root - INFO - ============================================================
+2025-09-26 20:50:49,555 - root - INFO - Current time (IST): 20:50
+2025-09-26 20:50:49,555 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 20:50:49,555 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 20:50:49,555 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 20:50:49,556 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 20:50:49,556 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 20:50:49,556 - root - INFO - [TEST MODE] Bypassing New Relic check for testing - assuming orderlines completion found
+2025-09-26 20:50:49,556 - root - INFO - [OK] Simulated orderlines completion log found!
+2025-09-26 20:50:49,556 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 20:50:49,556 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 20:50:52,305 - root - INFO - Count query result: 825
+2025-09-26 20:50:52,764 - root - INFO - Order Selector - unclumped order lines archive count: 825
+2025-09-26 20:50:52,765 - root - INFO - [OK] Order Selector validation passed! Found processed order lines
+2025-09-26 20:50:52,765 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 20:50:53,225 - root - INFO - Count query result: 3
+2025-09-26 20:50:54,139 - root - INFO - Count query result: 2
+2025-09-26 20:50:54,594 - root - INFO - Unclumped order lines count: 3
+2025-09-26 20:50:54,595 - root - INFO - Order lines count: 2
+2025-09-26 20:50:54,595 - root - ERROR - [ERROR] Aggregation Service validation failed! Unclumped: 3, Order lines: 2
+2025-09-26 20:50:54,596 - root - INFO - [STEP] Step 3: Archive Count Matching Validation...
+2025-09-26 20:50:55,069 - root - INFO - Count query result: 150
+2025-09-26 20:50:58,411 - root - ERROR - Database query failed for tms-otm-trasportation-order-db: ('42S02', "[42S02] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'order_header'. (208) (SQLExecDirectW)")
+2025-09-26 20:50:58,412 - root - ERROR - [ERROR] Archive count validation failed with error: ('42S02', "[42S02] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'order_header'. (208) (SQLExecDirectW)")
+2025-09-26 20:50:58,661 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 20:50:59,129 - root - INFO - Count query result: 0
+2025-09-26 20:50:59,593 - root - INFO - [OK] Outbound batch control validation passed! All records are 'Processed'
+2025-09-26 20:50:59,593 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 20:51:00,060 - root - INFO - Count query result: 0
+2025-09-26 20:51:00,524 - root - INFO - [OK] Bulk plan status validation passed! All records are 'NOTIFIED'
+2025-09-26 20:51:00,525 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 20:51:00,526 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '68892349-9aec-11f0-a8ee-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:51:02,359 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '3d79d4bf-701e-0014-73f9-2e4d1b000000'
+    'x-ms-client-request-id': '68892349-9aec-11f0-a8ee-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:21:03 GMT'
+2025-09-26 20:51:02,361 - root - WARNING - No file matching pattern '2025-09-26*OTM_bulkplan_complete.txt' found in container 'ho-logs-files'
+2025-09-26 20:51:02,361 - root - ERROR - [ERROR] OTM Bulk Plan file validation failed! No file found matching: 2025-09-26*OTM_bulkplan_complete.txt
+2025-09-26 20:51:02,362 - root - ERROR - [ERROR] Task 3 validations failed: Aggregation Service, Archive Count Match, OTM Bulk Plan File
+2025-09-26 20:55:07,841 - root - INFO - ============================================================
+2025-09-26 20:55:07,841 - root - INFO - Current time (IST): 20:55
+2025-09-26 20:55:07,842 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 20:55:07,842 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 20:55:07,842 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 20:55:07,843 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 20:55:07,843 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 20:55:07,843 - root - INFO - [TEST MODE] Bypassing New Relic check for testing - assuming orderlines completion found
+2025-09-26 20:55:07,844 - root - INFO - [OK] Simulated orderlines completion log found!
+2025-09-26 20:55:07,844 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 20:55:07,844 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 20:55:10,546 - root - INFO - Count query result: 825
+2025-09-26 20:55:11,006 - root - INFO - Order Selector - unclumped order lines archive count: 825
+2025-09-26 20:55:11,007 - root - INFO - [OK] Order Selector validation passed! Found processed order lines
+2025-09-26 20:55:11,008 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 20:55:11,467 - root - INFO - Count query result: 3
+2025-09-26 20:55:12,389 - root - INFO - Count query result: 2
+2025-09-26 20:55:12,849 - root - INFO - Unclumped order lines count: 3
+2025-09-26 20:55:12,850 - root - INFO - Order lines count: 2
+2025-09-26 20:55:12,851 - root - ERROR - [ERROR] Aggregation Service validation failed! Unclumped: 3, Order lines: 2
+2025-09-26 20:55:12,852 - root - INFO - [STEP] Step 3: Archive Count Matching Validation...
+2025-09-26 20:55:13,314 - root - INFO - Count query result: 150
+2025-09-26 20:55:14,265 - root - INFO - Count query result: 150
+2025-09-26 20:55:14,724 - root - INFO - Order lines archive count: 150
+2025-09-26 20:55:14,724 - root - INFO - Order header count: 150
+2025-09-26 20:55:14,725 - root - INFO - [OK] Archive count validation passed! Counts match
+2025-09-26 20:55:14,725 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 20:55:17,344 - root - INFO - Count query result: 0
+2025-09-26 20:55:17,821 - root - INFO - [OK] Outbound batch control validation passed! All records are 'Processed'
+2025-09-26 20:55:17,822 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 20:55:18,284 - root - INFO - Count query result: 0
+2025-09-26 20:55:18,749 - root - INFO - [OK] Bulk plan status validation passed! All records are 'NOTIFIED'
+2025-09-26 20:55:18,749 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 20:55:18,751 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '02732b9b-9aed-11f0-be66-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:55:20,226 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '43e4b54d-801e-004d-77f9-2eca98000000'
+    'x-ms-client-request-id': '02732b9b-9aed-11f0-be66-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:25:21 GMT'
+2025-09-26 20:55:20,230 - root - INFO - Found file: 2025-09-26T140982324_OTM_bulkplan_complete.txt in container: ho-logs-files
+2025-09-26 20:55:20,231 - root - INFO - [OK] OTM Bulk Plan file validation passed! Found file matching: 2025-09-26*OTM_bulkplan_complete.txt
+2025-09-26 20:55:20,231 - root - ERROR - [ERROR] Task 3 validations failed: Aggregation Service
+2025-09-26 20:56:44,345 - root - INFO - ============================================================
+2025-09-26 20:56:44,345 - root - INFO - Current time (IST): 20:56
+2025-09-26 20:56:44,346 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 20:56:44,346 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 20:56:44,347 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 20:56:44,347 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 20:56:44,347 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 20:56:44,348 - root - INFO - [TEST MODE] Bypassing New Relic check for testing - assuming orderlines completion found
+2025-09-26 20:56:44,348 - root - INFO - [OK] Simulated orderlines completion log found!
+2025-09-26 20:56:44,348 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 20:56:44,348 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 20:56:47,035 - root - INFO - Count query result: 825
+2025-09-26 20:56:47,500 - root - INFO - Order Selector - unclumped order lines archive count: 825
+2025-09-26 20:56:47,501 - root - INFO - [OK] Order Selector validation passed! Found processed order lines
+2025-09-26 20:56:47,501 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 20:56:47,964 - root - INFO - Count query result: 3
+2025-09-26 20:56:48,888 - root - INFO - Count query result: 3
+2025-09-26 20:56:49,349 - root - INFO - Unclumped order lines count: 3
+2025-09-26 20:56:49,350 - root - INFO - Order lines count: 3
+2025-09-26 20:56:49,350 - root - ERROR - [ERROR] Aggregation Service validation failed! Unclumped: 3, Order lines: 3
+2025-09-26 20:56:49,351 - root - INFO - [STEP] Step 3: Archive Count Matching Validation...
+2025-09-26 20:56:49,815 - root - INFO - Count query result: 150
+2025-09-26 20:56:50,744 - root - INFO - Count query result: 150
+2025-09-26 20:56:51,208 - root - INFO - Order lines archive count: 150
+2025-09-26 20:56:51,209 - root - INFO - Order header count: 150
+2025-09-26 20:56:51,209 - root - INFO - [OK] Archive count validation passed! Counts match
+2025-09-26 20:56:51,210 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 20:56:53,815 - root - INFO - Count query result: 0
+2025-09-26 20:56:54,280 - root - INFO - [OK] Outbound batch control validation passed! All records are 'Processed'
+2025-09-26 20:56:54,280 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 20:56:54,744 - root - INFO - Count query result: 0
+2025-09-26 20:56:55,206 - root - INFO - [OK] Bulk plan status validation passed! All records are 'NOTIFIED'
+2025-09-26 20:56:55,206 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 20:56:55,208 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '3bf14126-9aed-11f0-8a92-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:56:56,780 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '1d34ce37-c01e-005c-01f9-2e502c000000'
+    'x-ms-client-request-id': '3bf14126-9aed-11f0-8a92-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:26:58 GMT'
+2025-09-26 20:56:56,783 - root - INFO - Found file: 2025-09-26T140982324_OTM_bulkplan_complete.txt in container: ho-logs-files
+2025-09-26 20:56:56,783 - root - INFO - [OK] OTM Bulk Plan file validation passed! Found file matching: 2025-09-26*OTM_bulkplan_complete.txt
+2025-09-26 20:56:56,784 - root - ERROR - [ERROR] Task 3 validations failed: Aggregation Service
+2025-09-26 20:57:45,025 - root - INFO - ============================================================
+2025-09-26 20:57:45,025 - root - INFO - Current time (IST): 20:57
+2025-09-26 20:57:45,026 - root - INFO - Task 3 cutoff time: 12:35
+2025-09-26 20:57:45,026 - root - INFO - After Task 3 cutoff, using current date: 2025-09-26
+2025-09-26 20:57:45,026 - root - INFO - [DATE] Processing outbound data for date: 2025-09-26
+2025-09-26 20:57:45,027 - root - INFO - [CHECK] Step 0: Checking New Relic for 'Total Orderlines in File' completion...
+2025-09-26 20:57:45,027 - root - INFO - [CHECK] Checking New Relic for 'Total Orderlines in File' completion message...
+2025-09-26 20:57:45,027 - root - INFO - [TEST MODE] Bypassing New Relic check for testing - assuming orderlines completion found
+2025-09-26 20:57:45,027 - root - INFO - [OK] Simulated orderlines completion log found!
+2025-09-26 20:57:45,027 - root - INFO - [OK] New Relic orderlines completion confirmed! Proceeding with validations...
+2025-09-26 20:57:45,028 - root - INFO - [STEP] Step 1: Order Selector Validation...
+2025-09-26 20:57:47,743 - root - INFO - Count query result: 825
+2025-09-26 20:57:48,197 - root - INFO - Order Selector - unclumped order lines archive count: 825
+2025-09-26 20:57:48,198 - root - INFO - [OK] Order Selector validation passed! Found processed order lines
+2025-09-26 20:57:48,199 - root - INFO - [STEP] Step 2: Aggregation Service Validation...
+2025-09-26 20:57:48,656 - root - INFO - Count query result: 0
+2025-09-26 20:57:49,567 - root - INFO - Count query result: 0
+2025-09-26 20:57:50,022 - root - INFO - Unclumped order lines count: 0
+2025-09-26 20:57:50,023 - root - INFO - Order lines count: 0
+2025-09-26 20:57:50,023 - root - INFO - [OK] Aggregation Service validation passed! Main tables are empty
+2025-09-26 20:57:50,024 - root - INFO - [STEP] Step 3: Archive Count Matching Validation...
+2025-09-26 20:57:50,480 - root - INFO - Count query result: 150
+2025-09-26 20:57:51,392 - root - INFO - Count query result: 150
+2025-09-26 20:57:51,847 - root - INFO - Order lines archive count: 150
+2025-09-26 20:57:51,847 - root - INFO - Order header count: 150
+2025-09-26 20:57:51,848 - root - INFO - [OK] Archive count validation passed! Counts match
+2025-09-26 20:57:51,848 - root - INFO - [STEP] Step 4: Outbound Batch Control Validation...
+2025-09-26 20:57:54,438 - root - INFO - Count query result: 0
+2025-09-26 20:57:54,899 - root - INFO - [OK] Outbound batch control validation passed! All records are 'Processed'
+2025-09-26 20:57:54,900 - root - INFO - [STEP] Step 5: Bulk Plan Status Validation...
+2025-09-26 20:57:55,361 - root - INFO - Count query result: 0
+2025-09-26 20:57:55,822 - root - INFO - [OK] Bulk plan status validation passed! All records are 'NOTIFIED'
+2025-09-26 20:57:55,822 - root - INFO - [STEP] Step 6: OTM Bulk Plan File Validation...
+2025-09-26 20:57:55,824 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '601287a2-9aed-11f0-b231-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:57:57,448 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'a8fb6bf4-601e-0018-17fa-2eda13000000'
+    'x-ms-client-request-id': '601287a2-9aed-11f0-b231-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:27:59 GMT'
+2025-09-26 20:57:57,451 - root - INFO - Found file: 2025-09-26T140982324_OTM_bulkplan_complete.txt in container: ho-logs-files
+2025-09-26 20:57:57,451 - root - INFO - [OK] OTM Bulk Plan file validation passed! Found file matching: 2025-09-26*OTM_bulkplan_complete.txt
+2025-09-26 20:57:57,452 - root - INFO - [OK] All Task 3 validations passed! Collecting timestamps...
+2025-09-26 20:57:57,452 - root - INFO - [DATA] Collecting Task 2 related timestamps...
+2025-09-26 20:57:57,453 - azure.core.pipeline.policies.http_logging_policy - INFO - Request URL: 'https://myshostorage.blob.core.windows.net/ho-logs-files?restype=REDACTED&comp=REDACTED&prefix=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.26.0 Python/3.13.7 (Windows-11-10.0.26100-SP0)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '610b21d6-9aed-11f0-b9df-4438e886f2f4'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+2025-09-26 20:57:58,095 - azure.core.pipeline.policies.http_logging_policy - INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': 'a8fb6da8-601e-0018-0efa-2eda13000000'
+    'x-ms-client-request-id': '610b21d6-9aed-11f0-b9df-4438e886f2f4'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Fri, 26 Sep 2025 15:27:59 GMT'
+2025-09-26 20:57:58,099 - root - INFO - Found file: 2025-09-26T140026.301624900_TEST_AB01TC.RPAOUT.txt in container: ho-logs-files
+2025-09-26 20:57:58,099 - root - INFO - File timestamp: 2025-09-26T15:16:22+00:00 UTC -> 08:46 PM IST
+2025-09-26 20:57:59,854 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:58:00,778 - root - INFO - Timestamp query result (IST): 02:30 PM
+2025-09-26 20:58:01,700 - root - INFO - Timestamp query result (IST): 03:30 PM
+2025-09-26 20:58:02,160 - root - INFO - [DATA] Collecting Task 3 specific timestamps...
+2025-09-26 20:58:03,836 - root - INFO - Timestamp query result (IST): 03:35 PM
+2025-09-26 20:58:04,761 - root - INFO - Timestamp query result (IST): 04:00 AM
+2025-09-26 20:58:05,682 - root - INFO - Timestamp query result (IST): 09:30 PM
+2025-09-26 20:58:06,601 - root - INFO - Timestamp query result (IST): 10:30 PM
+2025-09-26 20:58:07,060 - root - INFO - [SEND] Task 3 payload constructed:
+2025-09-26 20:58:07,060 - root - INFO - {
+  "task": "Task3",
+  "status_color": "GREEN",
+  "RPA_Inbound_Orders_timestamp": "08:46 PM",
+  "MyTR_Orders_timestamp": "02:30 PM",
+  "Transportation_Order_Service_timestamp": "02:30 PM",
+  "Inbound_OTM_Bulk_Plan_Run_timestamp": "03:30 PM",
+  "Order_Selector": "03:35 PM",
+  "Aggergation": "04:00 AM",
+  "Outbound_TOS": "09:30 PM",
+  "Outbound_OTM": "10:30 PM"
+}
+2025-09-26 20:58:08,670 - root - INFO - Payload sent successfully. Status: 202
+2025-09-26 20:58:08,670 - root - INFO - [OK] Task 3 completed successfully!

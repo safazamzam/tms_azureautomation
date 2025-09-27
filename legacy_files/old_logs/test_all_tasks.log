@@ -1,0 +1,12 @@
+2025-09-26 16:20:32,004 - root - INFO - ============================================================
+2025-09-26 16:20:32,004 - root - INFO - Step 1: Checking New Relic logs for job completion
+2025-09-26 16:20:32,006 - root - INFO - Task 1 test completed: Failed
+2025-09-26 16:20:35,014 - root - INFO - ============================================================
+2025-09-26 16:20:35,015 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 16:20:35,019 - root - INFO -   MyTR Dealer Return count: 85
+2025-09-26 16:20:35,020 - root - INFO -   MyTR Manual Orders count: 17
+2025-09-26 16:20:35,020 - root - INFO -   Transportation Total count: 102
+2025-09-26 16:20:35,037 - root - INFO - Task 2 test completed: Failed
+2025-09-26 16:20:38,046 - root - INFO - ============================================================
+2025-09-26 16:20:38,046 - root - INFO - NOTE: Using mock SQL data for testing purposes
+2025-09-26 16:20:38,076 - root - INFO - Task 3 test completed: Failed
