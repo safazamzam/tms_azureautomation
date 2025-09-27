@@ -20,3 +20,5 @@
 2025-09-27 00:39:01 - root - INFO - Task 2 cutoff time: 10:35
 2025-09-27 00:39:01 - root - INFO - Current time is before Task 2 cutoff (10:35)
 2025-09-27 00:39:01 - root - INFO - [TIME] Not yet time for Task 2 execution
+2025-09-27 22:28:40 - root - INFO - Logging initialized - Level: INFO
+2025-09-27 22:28:40 - root - INFO - Log file: C:\Users\SajidMohammad\OneDrive - EPAM\automation\logs\automation_2025-09-27.log
