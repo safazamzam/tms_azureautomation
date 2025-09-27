@@ -1,17 +1,49 @@
-# New Relic Log Monitor and Azure Blob File Processor
+# TMS Azure Automation System
 
-This Python automation script monitors New Relic logs for job completion events, checks Azure Blob Storage for corresponding files, and sends file timestamp information to a specified endpoint.
+This Python automation system provides comprehensive monitoring and processing for New Relic logs, Azure Blob Storage, and database operations across multiple transportation management tasks.
 
-## Features
+## 🚀 Features
 
-- **New Relic Integration**: Monitors logs using NRQL queries for job completion events
-- **Azure Blob Storage**: Retrieves file timestamps from specific containers
-- **HTTP Webhook**: Sends JSON payload with file information to configured endpoint
-- **Comprehensive Logging**: Detailed logging for monitoring and debugging
-- **Error Handling**: Robust error handling with graceful failure modes
-- **Configuration Management**: Environment variable and .env file support
+- **Task 1**: New Relic log monitoring with timeout logic and email notifications
+- **Task 2**: Inbound RPA data processing with database validation and alerting
+- **Task 3**: Outbound order processing with New Relic integration and bulk plan monitoring
+- **Email Notifications**: HTML email alerts for timeouts and critical issues
+- **Azure Integration**: Blob storage monitoring and file processing
+- **Database Operations**: SQL Server connectivity for multiple TMS databases
+- **Comprehensive Logging**: Detailed logging with rotation and monitoring
 
-## Requirements
+## 📁 Project Structure
+
+```
+automation/
+├── src/                          # Source code
+│   ├── core/                     # Core functionality
+│   │   ├── config.py            # Configuration management
+│   │   ├── database.py          # Database connections
+│   │   └── utils.py             # Utility functions
+│   ├── tasks/                    # Task implementations
+│   │   ├── task1_monitoring.py  # New Relic monitoring
+│   │   ├── task2_inbound.py     # Inbound RPA processing
+│   │   └── task3_outbound.py    # Outbound order processing
+│   └── integrations/            # External integrations
+│       ├── newrelic.py          # New Relic GraphQL client
+│       ├── azure_storage.py     # Azure Blob operations
+│       └── email_service.py     # Email notification service
+├── tests/                        # Test files
+│   └── integration/             # Integration tests
+├── docs/                         # Documentation
+│   └── guides/                   # Implementation guides
+├── deployment/                   # Deployment files
+│   ├── Dockerfile              # Container configuration
+│   ├── docker-compose.yml      # Multi-container setup
+│   └── deploy-to-azure.*       # Azure deployment scripts
+├── database/                     # Database schemas and scripts
+├── logs/                        # Application logs
+├── scripts/                     # Utility scripts
+└── .env.template               # Environment configuration template
+```
+
+## 🔧 Requirements
 
 - Python 3.7 or higher
 - New Relic account with API access
